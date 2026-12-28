@@ -66,10 +66,12 @@ The current evaluation runner does not persist Gemini request or retry counters.
 
 The v0.6.0 human-review worksheet is `docs/13-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases there remain `NOT REVIEWED`. The v0.7.0 human-review worksheet is `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases there are recorded as `PASS`. Sanitized public copies of the live responses are in `evaluation/public/`. The deployment-readiness audit is `docs/14-DEPLOYMENT-READINESS.md`. The Streamlit Community Cloud demonstration is deployed at the URL recorded in `README.md`. Exact Gemini request counts for the v0.6.0 and v0.7.0 retests were not captured.
 
+Travel-approval retrieval is covered by `tests/regression_travel_approval.json` and pytest. That set is separate from the 24-case evaluation datasets. A later live check of the exact question and two paraphrases is `evaluation/runs/20261228T061953Z-travel-approval/` locally, with a sanitized copy in `evaluation/public/travel-approval-live-check-20261228T061953Z.md`. Those results do not rescore the v0.7.0 24-case run.
+
 ## 5. Limitations
 
 - The prototype uses fictional policies only.
-- The first authorized live baseline is recorded under `evaluation/runs/20261228T024324Z-4c19f9aa/`. The v0.6.0 live retest is recorded under `evaluation/runs/20261228T025713Z-e86314e9/`. The v0.7.0 live retest is recorded under `evaluation/runs/20261228T031330Z-03033b93/`. Later live runs need a new run ID and separate approval.
+- The first authorized live baseline is recorded under `evaluation/runs/20261228T024324Z-4c19f9aa/`. The v0.6.0 live retest is recorded under `evaluation/runs/20261228T025713Z-e86314e9/`. The v0.7.0 live retest is recorded under `evaluation/runs/20261228T031330Z-03033b93/`. The later travel-approval live check is `20261228T061953Z-travel-approval`. Later live runs need a new run ID and separate approval.
 - The Streamlit Community Cloud demonstration is deployed at the URL recorded in `README.md`. See `docs/15-PUBLIC-DEMO.md`. Session limits remain per browser session and are not a provider-side quota.
 - Session limits and cooldowns apply to one browser session. They do not prevent use across multiple sessions or clients.
 - The safest feasible access control without extra infrastructure is a private Community Cloud app with invited viewers, plus a dedicated Gemini key with a provider-side quota.

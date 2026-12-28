@@ -102,7 +102,7 @@ Out of scope:
 | REQ-NF-001 | Backend components shall be written in Python with typed, testable modules. | Implemented |
 | REQ-NF-002 | API credentials shall not be hardcoded. | Implemented; `.env.example` and `.streamlit/secrets.toml.example` contain placeholders only |
 | REQ-NF-003 | Original policy documents shall remain immutable source material. | Implemented |
-| REQ-NF-004 | Automated tests shall use pytest and shall distinguish planned evaluation from executed results. | Implemented; 178 tests passed, and live baseline, v0.6.0, and v0.7.0 results are recorded in `docs/06-EVALUATION-AND-TESTING.md` |
+| REQ-NF-004 | Automated tests shall use pytest and shall distinguish planned evaluation from executed results. | Implemented; 188 tests passed after the travel-approval patch, and live baseline, v0.6.0, and v0.7.0 results are recorded in `docs/06-EVALUATION-AND-TESTING.md` |
 | REQ-NF-005 | The design shall prefer lightweight local retrieval before adding heavier infrastructure. | Implemented |
 | REQ-NF-006 | User questions shall not be logged unnecessarily. | Implemented for the Streamlit interface; the CLI helper still prints answers locally |
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -373,6 +374,8 @@ def test_caps_and_cap_share_the_same_normalized_token() -> None:
     assert tokenize_policy_text("hotel reimbursement caps")[-1] == "cap"
     assert tokenize_policy_text("hotel reimbursement cap")[-1] == "cap"
     assert tokenize_policy_text("meal limits")[-1] == "limit"
+    assert tokenize_policy_text("approvals") == ["approval"]
+    assert tokenize_policy_text("trips") == ["trip"]
 
 
 def test_late_historical_claim_retrieves_submission_section(
@@ -394,3 +397,66 @@ def test_retrieval_threshold_is_unchanged() -> None:
     retriever = PolicyRetriever(sections=load_policies(POLICIES_DIR))
     assert retriever.min_score == 0.08
     assert retriever.coverage_min_score == 0.04
+
+
+TRAVEL_APPROVAL_QUESTIONS = (
+    "What approvals do I need for business travel?",
+    "Do I need approval for a business trip?",
+    "When is manager approval required for travel?",
+    "What pre-approval is required for business travel?",
+    "What approvals are needed before booking a business trip?",
+    "Do international trips need Finance Operations approval?",
+)
+
+
+@pytest.mark.parametrize("question", TRAVEL_APPROVAL_QUESTIONS)
+def test_travel_approval_questions_retrieve_current_preapproval_section(
+    retriever: PolicyRetriever,
+    question: str,
+) -> None:
+    first = retriever.retrieve(question)
+    second = retriever.retrieve(question)
+    keys = _section_keys(first)
+
+    assert first.version_selection.mode == "current"
+    assert first.version_selection.allowed_expense_versions == ("4.0",)
+    assert ("POL-001", "4.0", 2) in keys
+    assert not any(document_id == "POL-002" for document_id, _, _ in keys)
+    assert [
+        (result.section.document_id, result.section.section_number, result.score)
+        for result in first.results
+    ] == [
+        (result.section.document_id, result.section.section_number, result.score)
+        for result in second.results
+    ]
+
+
+def test_travel_approval_regression_set_is_separate_from_evaluation_datasets(
+    retriever: PolicyRetriever,
+) -> None:
+    regression_path = Path(__file__).resolve().parent / "regression_travel_approval.json"
+    dataset = json.loads(regression_path.read_text(encoding="utf-8"))
+    expected = dataset["expected_section"]
+    evaluation_v1 = json.loads(
+        (Path(__file__).resolve().parent / "evaluation_cases.json").read_text(encoding="utf-8")
+    )
+    evaluation_v2 = json.loads(
+        (Path(__file__).resolve().parent / "evaluation_cases_v2.json").read_text(encoding="utf-8")
+    )
+    historical_questions = {
+        case["question"]
+        for case in evaluation_v1["cases"] + evaluation_v2["cases"]
+    }
+
+    assert dataset["id"] == "travel-approval-regression"
+    assert dataset["questions"]
+    assert set(dataset["questions"]).isdisjoint(historical_questions)
+    for question in dataset["questions"]:
+        response = retriever.retrieve(question)
+        keys = _section_keys(response)
+        assert (
+            expected["document_id"],
+            expected["version"],
+            expected["section_number"],
+        ) in keys
+        assert response.version_selection.allowed_expense_versions == ("4.0",)

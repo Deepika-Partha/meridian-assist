@@ -4,6 +4,23 @@ All notable changes to Meridian Assist are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Retrieval now folds `approvals` to `approval` and `trips` to `trip`, and treats `trip` and `trips` as expense and travel terms. Before this change, `What approvals do I need for business travel?` left Expense and Travel Policy v4.0 §2 below the 0.08 threshold because the query token `approvals` did not match the indexed token `approval`. Folding raised that section to rank 1 at score `0.149958`. The 0.08 threshold is unchanged. No pre-approval coverage reservation was added because normalization retrieved §2 for the tested paraphrases.
+- An `ANSWERED` response that claims a policy requirement is absent is now rejected when every citation is an introductory purpose or scope section. The assistant retries once and then returns a controlled human-review response. Existing citation-ID, numeric, conditional-language, and deadline checks are unchanged.
+
+### Added
+
+- Separate regression set `tests/regression_travel_approval.json` for the discovered travel-approval question and five paraphrases. The original 24-case datasets were not modified.
+- Regression tests that the current travel-approval questions retrieve Expense and Travel Policy v4.0 §2, do not select v3.0, remain deterministic, reject a false absence claim that cites only §1, reject an `ANSWERED` response with no citations, and accept a grounded approval answer that cites §2.
+
+### Notes
+
+- Automated tests after this patch: 188 passed.
+- Offline retrieval regression for the six travel-approval questions: each retrieved v4.0 §2 as rank 1, selected current v4.0 only, and was deterministic.
+- Live check `20261228T061953Z-travel-approval` asked the exact question and two paraphrases against `gemini-3.5-flash-lite`. All three returned `ANSWERED` citing `POL-001:2`. This check is not a rescore of v0.7.0 run `20261228T031330Z-03033b93`. Sanitized results are in `evaluation/public/travel-approval-live-check-20261228T061953Z.md`.
+- The v0.7.0 automated scores remain PASS=2, PARTIAL=22, FAIL=0. The v0.7.0 human-review PASS=24 decisions apply to that earlier run, not automatically to this patch.
+
 ### Changed
 
 - Rewrote `README.md` as the reviewer entry point for the v0.7.0 submission. It now records the live demo URL, safety notice, architecture, evaluation records, setup, and known limitations.

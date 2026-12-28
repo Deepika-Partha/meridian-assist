@@ -33,7 +33,7 @@ Keep version selection separate from ranking:
 
 Return ranked `RetrievalResult` objects plus version-selection notes. Do not treat a similarity score as proof that a section answers the question.
 
-Add light query normalization, plural folding, and a controlled synonym list so paraphrases such as "meal allowance" can match the Meals section. Plural folding includes policy terms such as `caps` → `cap`. The default relevance threshold remains 0.08. Do not hardcode answers to evaluation questions.
+Add light query normalization, plural folding, and a controlled synonym list so paraphrases such as "meal allowance" can match the Meals section. Plural folding includes policy terms such as `caps` → `cap`, `approvals` → `approval`, and `trips` → `trip`. Questions that name a trip are expense and travel questions for version selection. The default relevance threshold remains 0.08. Do not hardcode answers to evaluation questions.
 
 ## Alternatives Considered
 

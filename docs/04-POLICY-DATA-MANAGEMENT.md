@@ -68,7 +68,7 @@ Records and Communications Policy and AI Use Policy currently have one supplied 
 
 The retriever builds an in-memory TF-IDF index from the loaded sections. The indexed text includes policy title, version, section title, and section content.
 
-Tokenization lowercases text and folds selected policy plurals, including `caps` → `cap`, `limits` → `limit`, and `rates` → `rate`. This matching happens only in the index and query tokenizer. Original policy wording is not rewritten.
+Tokenization lowercases text and folds selected policy plurals, including `caps` → `cap`, `limits` → `limit`, `rates` → `rate`, `approvals` → `approval`, and `trips` → `trip`. This matching happens only in the index and query tokenizer. Original policy wording is not rewritten. Questions that name a trip are treated as expense and travel questions for version selection.
 
 The index stores ranking features only. Returned results still point to the original `PolicySection` objects, so citations and source metadata remain unchanged.
 

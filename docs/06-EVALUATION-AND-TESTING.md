@@ -78,8 +78,10 @@ The pytest suite covers:
 - Evaluation dataset validation, scoring, raw-response preservation, and report writing
 - Out-of-scope rejection for unrelated questions that still retrieve weakly ranked sections
 - Continued generation eligibility for legitimate but unusual policy paraphrases
+- Travel-approval retrieval of Expense and Travel Policy v4.0 §2, including the separate regression set in `tests/regression_travel_approval.json`
+- Rejection of an answered absence claim that cites only a purpose or scope section
 
-These tests do not measure live Gemini answer quality.
+These tests do not measure live Gemini answer quality. The current suite reports 188 passed.
 
 ## 5. Original Results
 
@@ -352,8 +354,25 @@ The five previously provisional PARTIAL cases now contain the missing grounded f
 - The Streamlit Community Cloud demonstration is deployed at the URL recorded in `README.md`. Sanitized public evaluation evidence is in `evaluation/public/`. Raw run directories remain gitignored.
 - Retrieval Recall@K, Precision@K, MRR, latency, cost, and API token metrics were not measured.
 - Independent human review of the v0.7.0 worksheet is recorded as PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.
+- The v0.7.0 24-case results do not automatically apply to later code. A travel-approval retrieval miss was found after that review and is recorded in section 11.
 
-## 11. Live Evaluation Plan
+## 11. Travel-approval regression after v0.7.0
+
+After the v0.7.0 review, `What approvals do I need for business travel?` failed to retrieve Expense and Travel Policy v4.0 §2. The query token `approvals` did not match the indexed token `approval`. Section 2 scored `0.034505`, below the `0.08` threshold. The retrieved evidence included §1 Purpose and scope. Live diagnosis then produced two failure modes: an `ANSWERED` claim that the documents did not specify approvals, citing only §1, and a controlled `HUMAN_REVIEW_REQUIRED` response after two answered payloads with empty citations.
+
+The original 24-case datasets were not modified. The discovered question and five paraphrases are in `tests/regression_travel_approval.json`. Historical run artifacts and human-review decisions were not rewritten.
+
+After the patch:
+
+- Folding `approvals` to `approval` raised v4.0 §2 for the exact question to rank 1 at score `0.149958`.
+- Offline retrieval for all six regression questions retrieved v4.0 §2 as rank 1, selected current v4.0 only, and was deterministic.
+- The 0.08 threshold was unchanged. No pre-approval coverage reservation was added.
+- Automated tests: 188 passed.
+- Live check `20261228T061953Z-travel-approval` asked the exact question and two paraphrases. All three returned `ANSWERED` citing `POL-001:2`. Sanitized results are in [Travel-approval live check](../evaluation/public/travel-approval-live-check-20261228T061953Z.md).
+
+This live check is not a 24-case retest. The v0.7.0 automated scores remain PASS=2, PARTIAL=22, FAIL=0. The v0.7.0 human-review PASS=24 decisions apply to run `20261228T031330Z-03033b93`.
+
+## 12. Live Evaluation Plan
 
 A dry run of retrieval and evidence assessment before the v0.7.0 live retest, without calling Gemini, found:
 
@@ -378,7 +397,7 @@ python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 
 The 3-case smoke run, the 24-case baseline, the 24-case v0.6.0 retest, and the 24-case v0.7.0 retest were authorized and executed. Further live runs should use a new run ID and must not overwrite these artifacts.
 
-## 12. Related Documents
+## 13. Related Documents
 
 - [Requirements Specification](02-REQUIREMENTS.md)
 - [System Architecture](03-SYSTEM-ARCHITECTURE.md)

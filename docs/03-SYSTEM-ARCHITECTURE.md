@@ -262,7 +262,7 @@ Each indexed document is the concatenation of the policy title, version, section
 The vectorizer:
 
 - Lowercases text for case-insensitive matching.
-- Uses a custom tokenizer with light plural folding, such as `meals` → `meal` and `caps` → `cap`.
+- Uses a custom tokenizer with light plural folding, such as `meals` → `meal`, `caps` → `cap`, `approvals` → `approval`, and `trips` → `trip`.
 - Builds unigrams and bigrams.
 - Fits once on the loaded corpus.
 
@@ -310,6 +310,8 @@ When a query spans two or more domains, the retriever reserves slots for the str
 
 When a question asks about submitting a claim, a deadline, or a late submission, the retriever also reserves a coverage slot for the matching expense-policy submission section if that section scores at least `coverage_min_score`. The default relevance threshold remains `0.08`.
 
+A later retrieval miss showed that `approvals` did not match indexed `approval`, so Expense and Travel Policy v4.0 §2 scored `0.034505` for `What approvals do I need for business travel?` and was dropped. Folding `approvals` to `approval` and treating `trip` and `trips` as expense terms retrieved §2 for the tested paraphrases without lowering the threshold or adding a pre-approval coverage reservation.
+
 Examples the current retriever is designed to support:
 
 - AI-generated business records: AI Use §5 and Records §2.
@@ -332,7 +334,7 @@ Retrieval never modifies source policy files or `PolicySection` content.
 
 **TF-IDF versus embeddings.** Local TF-IDF is deterministic, inspectable, and sufficient for a four-document corpus with distinctive policy vocabulary. Embedding retrieval could match more paraphrases, but it would add model dependency, cost, and less transparent ranking. The current design uses controlled synonyms instead of embeddings.
 
-**Lexical matching remains imperfect.** Queries that share little vocabulary with the source sections may miss relevant evidence or return neighboring sections.
+**Lexical matching remains imperfect.** Queries that share little vocabulary with the source sections may miss relevant evidence or return neighboring sections. Unmapped plurals such as the earlier `approvals` token can drop a relevant section below the ranking threshold.
 
 **Domain detection is heuristic.** Cross-policy coverage depends on query wording. A poorly phrased multi-policy question may still retrieve only one document.
 
@@ -357,7 +359,7 @@ employee question
  generate structured JSON with Gemini
       │
       ▼
- validate schema, citation IDs, versions, numbers, conditional language, citation support, and approval claims
+ validate schema, citation IDs, versions, numbers, conditional language, citation support, absence claims, and approval claims
       │
       ▼
  retry once if justified, otherwise return a controlled escalation

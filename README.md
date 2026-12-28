@@ -92,13 +92,13 @@ Retrieval ranks policy sections with TF-IDF cosine similarity. The default ranki
 
 The retriever also:
 
-- tokenizes with light plural folding, such as `caps` → `cap`
-- selects expense-policy version from explicit version, date, current, or historical wording
+- tokenizes with light plural folding, such as `caps` → `cap`, `approvals` → `approval`, and `trips` → `trip`
+- selects expense-policy version from explicit version, date, current, or historical wording, including questions that name a trip
 - reserves coverage slots for related domains and for meal, lodging, and submission sections when those topics are named
 
 Generation receives retrieved sections labeled with source IDs such as `POL-001:4`. The model returns citation IDs. The application builds the employee-facing citation from the retrieved `PolicySection`, for example `Expense and Travel Policy v4.0, §4 — Meals`.
 
-Citation-ID checks confirm that cited sections were retrieved. They do not prove that every generated sentence is semantically supported.
+Citation-ID checks confirm that cited sections were retrieved. They do not prove that every generated sentence is semantically supported. An `ANSWERED` claim that a policy requirement is absent is rejected when the citations are only introductory purpose or scope sections.
 
 ## Safety guardrails, escalation, and human review
 
@@ -123,7 +123,7 @@ Employee-facing statuses are:
 
 `ANSWERED` means the assistant can explain retrieved policy guidance. It does not mean the assistant approved an expense, exception, or other business action.
 
-Validators reject unknown citation IDs, missing citations on answered responses, expense-version mismatches, unsupported numeric claims, approval claims, and monitored cases of conditional language rewritten as an absolute rule. If validation fails, the assistant retries once, then returns a controlled failure.
+Validators reject unknown citation IDs, missing citations on answered responses, expense-version mismatches, unsupported numeric claims, approval claims, monitored cases of conditional language rewritten as an absolute rule, and answered absence claims that cite only introductory purpose or scope sections. If validation fails, the assistant retries once, then returns a controlled failure.
 
 ## Evaluation methodology and verified results
 
@@ -140,6 +140,8 @@ The current v0.7.0 live run is `20261228T031330Z-03033b93`.
 | Independent human review | PASS=24, PARTIAL=0, FAIL=0 | Reviewer decisions in [v0.7.0 Human Review Worksheet](docs/17-V070-HUMAN-REVIEW-WORKSHEET.md). These decisions do not rewrite `results.json`. |
 
 Keep those three records separate. The v0.6.0 worksheet in [Human Review Worksheet](docs/13-HUMAN-REVIEW-WORKSHEET.md) remains `NOT REVIEWED` for all 24 cases.
+
+After that evaluation, a travel-approval retrieval miss was found for `What approvals do I need for business travel?`. The query token `approvals` did not match indexed `approval`, so Expense and Travel Policy v4.0 §2 scored `0.034505` and was dropped. The model could then cite only §1 and claim that the documents did not specify approvals. The patch folds `approvals` to `approval` and rejects that unsupported absence claim. A later live check of the exact question and two paraphrases is recorded separately in [Travel-approval live check](evaluation/public/travel-approval-live-check-20261228T061953Z.md). Those results do not rewrite the v0.7.0 scores above.
 
 Historical live runs:
 
@@ -159,7 +161,7 @@ Not measured in this repository:
 - API token usage
 - exact Gemini request and retry counts for the v0.6.0 and v0.7.0 retests
 
-The automated suite currently reports 178 passed.
+The automated suite currently reports 188 passed.
 
 Sanitized public copies of the live responses are in [evaluation/public/](evaluation/public/README.md). Raw run directories under `evaluation/runs/` are gitignored.
 
@@ -231,7 +233,7 @@ meridian-assist/
 ## Known limitations and future improvements
 
 - The supplied policies omit international per diem rates, gift thresholds, lodging-exception procedures, and complete historical transition rules.
-- TF-IDF retrieval is lexical. An unusual paraphrase can miss a relevant section or be asked to rephrase.
+- TF-IDF retrieval is lexical. An unusual paraphrase can miss a relevant section or be asked to rephrase. The travel-approval miss for unnormalized `approvals` is patched; other unmapped wording can still miss a section.
 - Out-of-scope detection is conservative. An unrelated question that happens to use a policy word may still reach generation.
 - Citation and string checks do not replace human review of factual correctness.
 - The prototype cannot approve expenses, exceptions, or other business actions.

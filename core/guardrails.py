@@ -86,6 +86,14 @@ _PROHIBITION_EVIDENCE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 _CURRENT_CLAIM_PATTERN = re.compile(r"\bcurrent(?:ly)?\b", re.IGNORECASE)
+_ABSENCE_CLAIM_PATTERN = re.compile(
+    r"\b(?:do(?:es)? not|don't|doesn't)\s+(?:specify|contain|include|mention|state|provide)\b"
+    r"|\b(?:documents?|policies|policy)\s+(?:do not|does not|don't|doesn't)\b"
+    r"|\bomit(?:s|ted)?\b.{0,60}\b(?:requirement|approval|information|answer)s?\b"
+    r"|\bno information (?:regarding|about|on)\b"
+    r"|\bnot (?:specified|included|stated) in the\b",
+    re.IGNORECASE,
+)
 _CONDITION_PATTERN = re.compile(r"\b(?:may|if)\b", re.IGNORECASE)
 _OUT_OF_SCOPE_PATTERN = re.compile(
     r"\b(?:weather|forecast|temperature|stock price|sports?|sports? scores?|"
@@ -595,7 +603,7 @@ def validate_model_payload(
     _validate_version_alignment(citations, retrieval)
     _validate_numeric_claims(answer, support_evidence)
     _validate_conditional_language(answer, support_evidence, retrieval)
-    _validate_citation_support(answer, cited_evidence, question)
+    _validate_citation_support(answer, cited_evidence, question, status)
 
     resolved_status: ResponseStatus = status  # type: ignore[assignment]
     resolved_review = requires_human_review
@@ -1282,10 +1290,12 @@ def _validate_citation_support(
     answer: str,
     cited_evidence: tuple[EvidenceItem, ...],
     question: str,
+    status: str,
 ) -> None:
-    """Require cited sections to contain the deadline or retention claims they support."""
+    """Require cited sections to support deadline claims and absence claims."""
     if not cited_evidence:
         return
+    _validate_absence_claim_citations(answer, cited_evidence, status)
     cited_text = " ".join(item.content for item in cited_evidence).lower()
     answer_lower = answer.lower()
     day_claims = re.findall(r"\b\d+\s+days?\b", answer_lower)
@@ -1302,6 +1312,29 @@ def _validate_citation_support(
             raise GuardrailError(
                 "Submission-deadline claims must cite the relevant submission section."
             )
+
+
+def _validate_absence_claim_citations(
+    answer: str,
+    cited_evidence: tuple[EvidenceItem, ...],
+    status: str,
+) -> None:
+    """Reject answered absence claims that cite only introductory sections."""
+    if status != "ANSWERED":
+        return
+    if not _ABSENCE_CLAIM_PATTERN.search(answer):
+        return
+    if all(_is_introductory_section(item) for item in cited_evidence):
+        raise GuardrailError(
+            "An answered claim that a policy requirement is absent must not cite "
+            "only introductory or purpose-and-scope sections."
+        )
+
+
+def _is_introductory_section(item: EvidenceItem) -> bool:
+    """Return True for purpose, scope, or other introductory policy sections."""
+    title = item.section_title.lower()
+    return "purpose" in title or "scope" in title
 
 
 def _modal_context_tokens(text: str, pattern: re.Pattern[str]) -> set[str]:

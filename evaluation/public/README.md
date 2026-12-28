@@ -21,6 +21,7 @@ This package does not contain API keys or `.env` values. Automated scores do not
 - [v0.6.0 retest report](retest-v060-20261228T025713Z-e86314e9-report.md)
 - [v0.7.0 retest responses](retest-v070-20261228T031330Z-03033b93-results.json)
 - [v0.7.0 retest report](retest-v070-20261228T031330Z-03033b93-report.md)
+- [Travel-approval live check](travel-approval-live-check-20261228T061953Z.md)
 
 ## Review records
 

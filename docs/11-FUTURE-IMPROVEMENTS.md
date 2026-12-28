@@ -20,6 +20,8 @@ The empty reserved file `docs/08-FUTURE-IMPROVEMENTS.md` conflicted with the bas
 The following changes were implemented and checked with automated tests, an offline 24-case dry run, and later live retest `20261228T025713Z-e86314e9`. The live comparison is AI-assisted and provisional.
 
 - Plural folding so `caps` and `cap` match, without lowering the 0.08 retrieval threshold.
+- Plural folding so `approvals` matches `approval` and `trips` matches `trip`, after `What approvals do I need for business travel?` failed to retrieve Expense and Travel Policy v4.0 §2.
+- A narrow citation-support check that rejects an answered claim that a policy requirement is absent when the citations are only introductory purpose or scope sections.
 - Submission-section coverage when a question asks about submitting a claim.
 - `HUMAN_REVIEW_REQUIRED` for clear exception or claimed-approval requests, without inventing a procedure.
 - Prompt and validation rules that preserve conditional policy language.
@@ -38,7 +40,7 @@ The following changes were implemented and checked with automated tests, an offl
 ## 4. Remaining product limitations
 
 - International per diem rates, gift thresholds, lodging-exception procedures, and complete historical transition rules are still absent from the supplied policies.
-- TF-IDF retrieval remains lexical. Unusual paraphrases can still miss a relevant section.
+- TF-IDF retrieval remains lexical. Unusual paraphrases can still miss a relevant section. The travel-approval miss caused by unnormalized `approvals` is patched; other unmapped wording can still miss a section.
 - Conditional-language validators catch monitored strengthening patterns. They do not replace human review of generated answers.
 - The prototype is not approved for real company data.
 

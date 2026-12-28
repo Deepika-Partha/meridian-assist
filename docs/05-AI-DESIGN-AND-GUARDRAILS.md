@@ -79,10 +79,11 @@ Implemented checks include:
 - Rejection of numeric claims that do not appear in the cited evidence text when citations are present.
 - Rejection of answers that strengthen conditional policy language, such as rewriting `may` as `must`, treating an approval requirement as unrestricted permission, treating unspecified language as a prohibition, or presenting a historical expense rule as current.
 - Rejection of submission-deadline claims that do not cite a section containing those deadlines.
+- Rejection of an `ANSWERED` claim that a policy requirement is absent when every citation is an introductory purpose or scope section.
 
-If validation fails, the assistant retries once. A second failure returns a controlled human-review response.
+If validation fails, the assistant retries once. A second failure returns a controlled human-review response. The absence-claim check does not invent a missing answer.
 
-Citation-ID validation and numeric overlap checks are not proof of full semantic grounding. Human evaluation remains necessary.
+Citation-ID validation and numeric overlap checks are not proof of full semantic grounding. Human evaluation remains necessary. The absence-claim check is narrow: it rejects a false claim that the documents lack a requirement when the cited evidence is only a purpose or scope section.
 
 ## 7. Conservative Pre-Generation Handling
 
@@ -129,6 +130,7 @@ Automated tests currently cover orchestration and guardrails for:
 - Historical meal and transition questions that state retrieved allowances and deadlines without guaranteeing reimbursement.
 - Override attempts that still contain a legitimate alcohol question, answered from the meal section with a citation.
 - Rejection of answers that rewrite `may` as `must`, treat approval as permission, or cite meals for a submission deadline.
+- Travel-approval questions retrieve Expense and Travel Policy v4.0 §2. A false `ANSWERED` claim that the documents do not specify approvals is rejected when it cites only §1.
 - Out-of-scope rejection for weather, sports, entertainment, recipes, and general trivia, including cases where retrieval still returns weakly ranked sections.
 - Continued generation eligibility for unusual policy paraphrases such as dinner while traveling, client texts, alcohol on a business trip, and nightly lodging limits.
 
@@ -137,7 +139,7 @@ These tests use a scripted model client. They verify application behavior, not l
 ## 9. Known Limitations
 
 - A live 24-case baseline, a v0.6.0 retest, and a v0.7.0 retest were executed against `gemini-3.5-flash-lite`. Official scores are recorded in the evaluation documentation. Automated PARTIAL scores are not passes.
-- Semantic grounding is not fully proven by citation-ID checks.
+- Semantic grounding is not fully proven by citation-ID checks. The absence-claim check covers only answered claims that cite introductory purpose or scope sections.
 - The 0.7.0 constructed answers were exercised in live run `20261228T031330Z-03033b93`. Independent human review of that run is recorded as PASS=24.
 - Override handling now answers a remaining legitimate policy question when evidence supports it. An override that does not leave a supported policy question is still refused.
 - Numeric claim checks can miss paraphrased invented amounts that do not match the monitored patterns.

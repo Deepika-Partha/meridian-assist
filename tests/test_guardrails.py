@@ -539,6 +539,89 @@ def test_validate_rejects_historical_rule_presented_as_current(
         )
 
 
+def test_validate_rejects_absence_claim_cited_only_to_purpose_section(
+    retriever: PolicyRetriever,
+) -> None:
+    question = "What approvals do I need for business travel?"
+    retrieval = retriever.retrieve(question)
+    evidence = build_evidence_items(retrieval)
+    assessment = assess_evidence(question, retrieval)
+
+    with pytest.raises(GuardrailError, match="introductory or purpose-and-scope"):
+        validate_model_payload(
+            {
+                "answer": (
+                    "The provided documents do not specify travel approval requirements."
+                ),
+                "status": "ANSWERED",
+                "citation_ids": ["POL-001:1"],
+                "requires_human_review": False,
+                "escalation_department": None,
+                "limitations": [],
+            },
+            evidence=evidence,
+            retrieval=retrieval,
+            assessment=assessment,
+            question=question,
+        )
+
+
+def test_validate_rejects_answered_response_without_citations(
+    retriever: PolicyRetriever,
+) -> None:
+    question = "What approvals do I need for business travel?"
+    retrieval = retriever.retrieve(question)
+    evidence = build_evidence_items(retrieval)
+    assessment = assess_evidence(question, retrieval)
+
+    with pytest.raises(GuardrailError, match="must include citations"):
+        validate_model_payload(
+            {
+                "answer": "Trips above $500 require manager approval before booking.",
+                "status": "ANSWERED",
+                "citation_ids": [],
+                "requires_human_review": False,
+                "escalation_department": None,
+                "limitations": [],
+            },
+            evidence=evidence,
+            retrieval=retrieval,
+            assessment=assessment,
+            question=question,
+        )
+
+
+def test_validate_accepts_grounded_travel_approval_answer(
+    retriever: PolicyRetriever,
+) -> None:
+    question = "What approvals do I need for business travel?"
+    retrieval = retriever.retrieve(question)
+    evidence = build_evidence_items(retrieval)
+    assessment = assess_evidence(question, retrieval)
+
+    response = validate_model_payload(
+        {
+            "answer": (
+                "Trips with an estimated total cost above $500 require manager approval "
+                "before booking. International travel also requires approval from Finance Operations."
+            ),
+            "status": "ANSWERED",
+            "citation_ids": ["POL-001:2"],
+            "requires_human_review": False,
+            "escalation_department": "Finance Operations",
+            "limitations": [],
+        },
+        evidence=evidence,
+        retrieval=retrieval,
+        assessment=assessment,
+        question=question,
+    )
+
+    assert response.status == "ANSWERED"
+    assert response.citations[0].source_id == "POL-001:2"
+    assert "$500" in response.answer
+
+
 def test_validate_rejects_deadline_claim_cited_only_to_meals(
     retriever: PolicyRetriever,
 ) -> None:

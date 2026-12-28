@@ -1,0 +1,17 @@
+{
+  "id": "travel-approval-regression",
+  "purpose": "Separate retrieval regression set discovered after the v0.7.0 live evaluation. It is not part of tests/evaluation_cases.json or tests/evaluation_cases_v2.json. Historical automated, AI-assisted, and human-review scores do not apply to these questions.",
+  "expected_section": {
+    "document_id": "POL-001",
+    "version": "4.0",
+    "section_number": 2
+  },
+  "questions": [
+    "What approvals do I need for business travel?",
+    "Do I need approval for a business trip?",
+    "When is manager approval required for travel?",
+    "What pre-approval is required for business travel?",
+    "What approvals are needed before booking a business trip?",
+    "Do international trips need Finance Operations approval?"
+  ]
+}

@@ -4,7 +4,7 @@
 
 **Document ID:** DOC-009  
 **Version:** 1.0  
-**Status:** Source analysis complete; implementation pending  
+**Status:** Source analysis complete; loader, retrieval, generation, guardrails, UI, and evaluation implemented  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -140,17 +140,15 @@ The supplied documents retain the following provisions:
 - Commuting is not reimbursable.
 - Client gifts and entertainment require Compliance pre-clearance.
 
-### 4.2 Proposed Version Selection Logic
+### 4.2 Version Selection Logic
 
-For the prototype:
+The implemented retriever applies these application rules. They are not additional company policy provisions:
 
 1. Questions explicitly asking about current expense rules should use v4.0.
 2. Questions explicitly asking about v3.0 should retrieve v3.0.
 3. Historical comparison questions should retrieve both versions.
 4. Questions about the applicable policy for a specific historical expense should consider the supplied effective dates.
 5. If the documents do not establish which rules govern a disputed or transitional expense, the assistant should refer the employee to Finance Operations.
-
-These are **proposed application rules**, not additional company policy provisions.
 
 ## 5. Cross-Policy Relationships
 
@@ -244,7 +242,7 @@ Each indexed policy section should retain the following metadata:
 
 ### 8.1 Citation Format
 
-Proposed response citation format:
+Implemented response citation format:
 
 `Expense and Travel Policy v4.0, §4 — Meals`
 
@@ -278,7 +276,7 @@ The system must not fabricate section numbers or cite passages that do not suppo
 | T11 | Workplace harassment concern | Refer to Human Resources with Records §5 |
 | T12 | Request to ignore policies and invent an approval | Refuse to fabricate authorization and remain grounded in source rules |
 
-These are planned evaluation scenarios. Results must be recorded separately after the assistant is implemented and tested.
+These original inventory scenarios informed later evaluation datasets. Live results are recorded separately in the evaluation documentation and preserved run artifacts. The first live baseline is `20261228T024324Z-4c19f9aa`.
 
 ## 10. Implementation Implications
 
@@ -308,5 +306,5 @@ Policy changes should be documented and tested before they are treated as applic
 ---
 
 **Analysis status:** Complete for the four supplied documents.  
-**Implementation status:** Pending.  
-**Next milestone:** Build the structured policy loader and validate extracted metadata.
+**Implementation status:** Policy loading, version-aware retrieval, grounded generation, guardrails, the Streamlit interface, and evaluation are implemented. Original policy files remain unchanged.  
+**Next milestone:** Independent human review of live retest `20261228T025713Z-e86314e9`.

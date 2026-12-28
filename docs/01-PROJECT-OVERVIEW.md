@@ -4,8 +4,8 @@
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners (fictional)  
 **Project Type:** AI-Powered Employee Policy Assistant  
-**Status:** Planning  
-**Version:** 0.1.0
+**Status:** Prototype implemented; first live baseline recorded; deployment pending  
+**Version:** 0.5.0
 
 ---
 

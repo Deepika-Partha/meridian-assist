@@ -6,4 +6,7 @@ __pycache__/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+!.streamlit/secrets.toml.example
 .DS_Store
+evaluation/runs/*
+!evaluation/runs/.gitkeep

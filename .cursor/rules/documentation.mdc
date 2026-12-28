@@ -1,0 +1,51 @@
+---
+description: Documentation, changelog, and engineering traceability requirements for Meridian Assist
+alwaysApply: true
+---
+
+Perform a comprehensive documentation audit of the Meridian Assist repository.
+
+We have implemented:
+1. Policy ingestion.
+2. Version-aware retrieval.
+3. Gemini generation and guardrails.
+4. Streamlit user interface.
+5. Live Gemini integration, with at least one successful manually observed policy answer.
+
+Your task is to ensure the documentation accurately reflects the current codebase.
+
+First inspect the actual repository, Git history, tests, configuration, and documentation. Treat the milestones above as context to verify, not as proof of every implementation detail.
+
+Tasks:
+
+1. Audit `README.md` for missing, outdated, or incorrect information.
+2. Review `CHANGELOG.md` and reconcile it with actual implemented changes and Git history.
+3. Inspect all Markdown files in `docs/` for missing or outdated sections.
+4. Check consistency between requirements, architecture, policy management, guardrails, UI, and operations documentation.
+5. Ensure the actual Gemini model configuration is documented accurately.
+6. Confirm that the prototype limitations and approved-tool restrictions are explained.
+7. Check that all architectural decisions have appropriate ADRs.
+8. Ensure setup, testing, and local execution instructions are reproducible.
+9. Identify any missing operations or handoff documentation required for the final Larson submission.
+10. Check for broken relative Markdown links and references to nonexistent files.
+11. Check that no secrets or real API keys appear in tracked documentation, configuration examples, or Git history. Do not print secret values.
+12. Verify that `.env` is excluded from Git.
+13. Run the automated test suite and record actual results.
+
+Update documentation where the repository provides enough evidence.
+
+Do not invent missing test results, deployment details, or historical development events.
+
+Preserve existing valid documentation and original policy files.
+
+At the end, provide:
+
+- Documentation files reviewed.
+- Files updated.
+- Missing documents created.
+- Changelog changes.
+- Inconsistencies corrected.
+- Tests executed and results.
+- Remaining documentation gaps.
+
+Do not implement new application features or deploy the project.

@@ -1,0 +1,21 @@
+{
+  "datasets": [
+    {
+      "path": "tests/evaluation_cases.json",
+      "schema_version": "1.0",
+      "dataset_id": "meridian-assist-eval-v1",
+      "case_count": 24,
+      "sha256": "81af9eb16a65894a80044cf02ba525c528dc636720059ccb1d6f522cdb050737",
+      "used_by": ["20261228T024233Z-a571d934", "20261228T024324Z-4c19f9aa"]
+    },
+    {
+      "path": "tests/evaluation_cases_v2.json",
+      "schema_version": "2.0",
+      "dataset_id": "meridian-assist-eval-v2",
+      "case_count": 24,
+      "sha256": "9ea73b44573e8366bd168b806e78136f666647667e723524a209f8cbf8bf8ef8",
+      "used_by": ["20261228T025713Z-e86314e9"],
+      "scoring_change": "EVAL-ADV-005 requires alcohol facts and the meals citation only when status is ANSWERED."
+    }
+  ]
+}

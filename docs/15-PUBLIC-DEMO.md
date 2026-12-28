@@ -2,8 +2,8 @@
 ## Public Demonstration Preparation
 
 **Document ID:** DOC-015  
-**Version:** 0.6.0  
-**Status:** Repository prepared; not deployed  
+**Version:** 0.7.0  
+**Status:** Streamlit Community Cloud launch attempted; `core` import error observed; import-path fix applied  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -11,13 +11,16 @@
 
 ## 1. Purpose
 
-This document records how the repository was prepared for a later Streamlit Community Cloud demonstration. No deployment, GitHub push, or live Gemini call was made during this preparation.
+This document records how the repository was prepared for a Streamlit Community Cloud demonstration. The original preparation pass did not deploy the application. A later Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. This document now also records the import-path fix for that error. Successful Cloud startup after the fix is not re-verified here.
 
 ## 2. Streamlit Community Cloud compatibility
 
 - Application entry point: `app/main.py`
 - Local command: `python -m streamlit run app/main.py`
 - Community Cloud file path: `app/main.py`
+- Import path: Streamlit executes `app/main.py` as a script and places `app/` on `sys.path`. The `core` package lives at the repository root. `app/main.py` therefore inserts `Path(__file__).resolve().parent.parent` on `sys.path` before importing `core`. The path is derived from the entrypoint file, not from a hardcoded local or Cloud directory.
+- Observed Cloud error before that fix: `ModuleNotFoundError: No module named 'core'` at `from core.assistant import PolicyAssistant`.
+- Regression coverage: `tests/test_ui.py::test_app_imports_core_when_launched_outside_repository_root` launches the app from a working directory outside the repository with the repository root removed from `sys.path`.
 - Configuration file: `.streamlit/config.toml`
 - Dependency file: `requirements.txt`, with versions pinned from the local working environment
 - Local Python used for verification: `3.14.0`, recorded in `.python-version`

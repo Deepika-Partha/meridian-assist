@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -9,6 +12,7 @@ from streamlit.testing.v1 import AppTest
 from core.models import AssistantResponse, Citation
 
 APP_PATH = Path(__file__).resolve().parent.parent / "app" / "main.py"
+REPO_ROOT = APP_PATH.parent.parent
 
 
 class FakeAssistant:
@@ -86,6 +90,54 @@ def _run_app(assistant: FakeAssistant | None = None) -> AppTest:
 def test_app_initializes_without_crashing() -> None:
     app = _run_app(FakeAssistant())
     assert not app.exception
+
+
+def test_app_imports_core_when_launched_outside_repository_root(tmp_path: Path) -> None:
+    """Streamlit Cloud runs app/main.py with app/ on sys.path and a foreign cwd."""
+    launcher = tmp_path / "launch_app.py"
+    launcher.write_text(
+        "\n".join(
+            [
+                "import sys",
+                "from pathlib import Path",
+                f"APP_PATH = Path({str(APP_PATH)!r})",
+                f"REPO_ROOT = Path({str(REPO_ROOT)!r})",
+                "app_dir = APP_PATH.parent.resolve()",
+                "repo_root = REPO_ROOT.resolve()",
+                "cleaned = []",
+                "for entry in sys.path:",
+                "    if not entry:",
+                "        continue",
+                "    resolved = Path(entry).resolve()",
+                "    if resolved in {repo_root, app_dir}:",
+                "        continue",
+                "    cleaned.append(entry)",
+                "sys.path[:] = [str(app_dir), *cleaned]",
+                "from streamlit.testing.v1 import AppTest",
+                "app = AppTest.from_file(str(APP_PATH), default_timeout=15)",
+                "app.run()",
+                "assert not app.exception, app.exception",
+                "import core.assistant",
+                "assert Path(core.assistant.__file__).resolve().is_relative_to(repo_root)",
+                "print('imported', core.assistant.__file__)",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    env = os.environ.copy()
+    env.pop("PYTHONPATH", None)
+    result = subprocess.run(
+        [sys.executable, str(launcher)],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "imported" in result.stdout
 
 
 def test_welcome_state_renders() -> None:

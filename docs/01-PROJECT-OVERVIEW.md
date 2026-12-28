@@ -4,7 +4,7 @@
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners (fictional)  
 **Project Type:** AI-Powered Employee Policy Assistant  
-**Status:** Prototype implemented; v0.7.0 live retest and independent human review recorded; deployment pending  
+**Status:** Prototype implemented; v0.7.0 live retest and independent human review recorded; Cloud import-path fix applied  
 **Version:** 0.7.0
 
 ---

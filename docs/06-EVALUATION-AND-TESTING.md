@@ -72,6 +72,7 @@ The pytest suite covers:
 - Guardrails and citation validation
 - Assistant orchestration with a scripted model client
 - Streamlit rendering with a mocked assistant
+- Streamlit entrypoint import of `core` when the app is launched from outside the repository root
 - Demonstration session limits, cooldown, and question-length rejection
 - Gemini error mapping without live calls
 - Evaluation dataset validation, scoring, raw-response preservation, and report writing

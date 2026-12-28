@@ -4,6 +4,11 @@ All notable changes to Meridian Assist are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Streamlit entrypoint `app/main.py` now inserts the repository root on `sys.path` from `__file__`. Streamlit Community Cloud launches that script with `app/` on the import path, which previously raised `ModuleNotFoundError: No module named 'core'`. The bootstrap does not use a hardcoded local or Cloud filesystem path.
+- Added a regression test that launches `app/main.py` from a working directory outside the repository root with the repository root removed from `sys.path`.
+
 ### Added
 
 - Versioned evaluation dataset `tests/evaluation_cases_v2.json`. The original `tests/evaluation_cases.json` v1.0 file is unchanged so baseline `20261228T024324Z-4c19f9aa` remains reproducible.
@@ -75,6 +80,8 @@ All notable changes to Meridian Assist are documented in this file.
 - Independent human review of live run `20261228T031330Z-03033b93` is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`: PASS=24, PARTIAL=0, FAIL=0, UNCERTAIN=0, NOT REVIEWED=0. Each case has reviewer notes dated 2026-12-27.
 - Automated runner scores for that run remain PASS=2, PARTIAL=22, FAIL=0. A PARTIAL automated score is not a pass. The human PASS decisions do not rewrite `results.json`.
 - The v0.6.0 worksheet `docs/13-HUMAN-REVIEW-WORKSHEET.md` remains `NOT REVIEWED` for all 24 cases.
+- Streamlit Community Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. Successful Cloud startup after the import-path fix is not re-verified in this changelog entry.
+- Automated tests after the Streamlit import-path fix: 178 passed.
 
 ## [0.4.1] - 2026-12-27
 

@@ -43,7 +43,7 @@ Out of scope:
 | Answer generation | Implemented |
 | Guardrails and citation validation | Implemented |
 | Streamlit interface | Implemented |
-| Public deployment | Prepared for Streamlit Community Cloud; not deployed |
+| Public deployment | Cloud launch attempted; `core` import error observed; import-path fix applied |
 
 ## 4. Functional Requirements
 
@@ -93,7 +93,7 @@ Out of scope:
 | REQ-UI-001 | Employees shall be able to ask policy questions through a Streamlit interface. | Implemented | `tests/test_ui.py` and local Streamlit startup |
 | REQ-UI-002 | The interface shall display answers with citations and escalation guidance. | Implemented | UI tests for answered, clarification, and human-review responses |
 | REQ-OPS-001 | The repository shall include setup instructions, architecture documentation, and an Operations handoff. | Implemented | README and docs review |
-| REQ-OPS-002 | The prototype shall be deployable to a public URL for assessment review. | Prepared for Streamlit Community Cloud; not deployed | Deployment check |
+| REQ-OPS-002 | The prototype shall be deployable to a public URL for assessment review. | Cloud launch attempted; `core` import error observed; import-path fix applied; successful Cloud startup not re-verified | Deployment check |
 
 ## 5. Non-Functional Requirements
 
@@ -102,7 +102,7 @@ Out of scope:
 | REQ-NF-001 | Backend components shall be written in Python with typed, testable modules. | Implemented |
 | REQ-NF-002 | API credentials shall not be hardcoded. | Implemented; `.env.example` and `.streamlit/secrets.toml.example` contain placeholders only |
 | REQ-NF-003 | Original policy documents shall remain immutable source material. | Implemented |
-| REQ-NF-004 | Automated tests shall use pytest and shall distinguish planned evaluation from executed results. | Implemented; 177 tests passed, and live baseline, v0.6.0, and v0.7.0 results are recorded in `docs/06-EVALUATION-AND-TESTING.md` |
+| REQ-NF-004 | Automated tests shall use pytest and shall distinguish planned evaluation from executed results. | Implemented; 178 tests passed, and live baseline, v0.6.0, and v0.7.0 results are recorded in `docs/06-EVALUATION-AND-TESTING.md` |
 | REQ-NF-005 | The design shall prefer lightweight local retrieval before adding heavier infrastructure. | Implemented |
 | REQ-NF-006 | User questions shall not be logged unnecessarily. | Implemented for the Streamlit interface; the CLI helper still prints answers locally |
 

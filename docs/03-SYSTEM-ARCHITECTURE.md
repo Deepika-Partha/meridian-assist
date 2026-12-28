@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-003  
 **Version:** 0.7.0  
-**Status:** Backend, Streamlit interface, evaluation framework, and v0.7.0 live retest recorded; not deployed  
+**Status:** Backend, Streamlit interface, evaluation framework, and v0.7.0 live retest recorded; Cloud import-path fix applied  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -13,7 +13,7 @@
 
 This document describes the Meridian Assist architecture and records the design of components that have been implemented.
 
-The current increment implements **policy ingestion, version-aware retrieval, grounded answer generation, deterministic guardrails, the Streamlit interface, the evaluation framework, the live baseline and retest, and Streamlit Community Cloud preparation**. Public deployment has not been performed.
+The current increment implements **policy ingestion, version-aware retrieval, grounded answer generation, deterministic guardrails, the Streamlit interface, the evaluation framework, the live baseline and retest, and Streamlit Community Cloud preparation**. A Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. The entrypoint now inserts the repository root on `sys.path`. Successful Cloud startup after that fix is not re-verified here.
 
 ## 2. Architectural Goals
 
@@ -419,6 +419,8 @@ If structured output fails validation, the assistant retries once with the valid
 
 `app/main.py` is a presentation layer over `PolicyAssistant.ask()`. It stores conversation history in `st.session_state`, caches the assistant with `st.cache_resource`, and renders the structured `AssistantResponse`. Suggested questions and typed questions use the same backend path. The interface also applies per-session generation limits, a cooldown between generated answers, and a maximum question length. Those session controls are not a global rate limit.
 
+Streamlit runs `app/main.py` as a script and places the `app/` directory on `sys.path`. Before importing `core`, the entrypoint inserts the repository root derived from `__file__`. That keeps `core` importable when the process working directory is not the repository root.
+
 The interface maps internal statuses to employee-facing labels, shows validated citations, and presents escalation departments when human review is required. It does not contain policy rules or placeholder answers.
 
 See [UI Design](10-UI-DESIGN.md) for layout, session-state, and accessibility details.
@@ -447,4 +449,4 @@ Live Gemini evaluation is disabled unless `--live` is passed after explicit auth
 ---
 
 **Implementation status:** Loader, retriever, assistant, guardrails, Streamlit interface, evaluation framework, live baseline, and v0.7.0 live retest implemented.  
-**Next milestone:** Deployment only after later authorization. Independent human review of the v0.7.0 answers is recorded as PASS=24.
+**Next milestone:** Re-verify Streamlit Community Cloud startup after the import-path fix. Independent human review of the v0.7.0 answers is recorded as PASS=24.

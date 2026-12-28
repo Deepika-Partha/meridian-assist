@@ -31,6 +31,7 @@ meridian-assist/
 │   ├── gemini_client.py  # Gemini structured-output client
 │   ├── models.py         # Assistant response contract
 │   ├── evaluation.py     # Evaluation scoring and report helpers
+│   ├── demo_limits.py    # Session-level demonstration limits
 │   └── config.py         # Environment configuration
 ├── data/policies/        # Immutable source policy documents
 ├── tests/                # Pytest suite and evaluation dataset
@@ -138,8 +139,9 @@ python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 - [Human Review Worksheet](docs/13-HUMAN-REVIEW-WORKSHEET.md)
 - [Deployment Readiness Audit](docs/14-DEPLOYMENT-READINESS.md)
 - [Public Demonstration Preparation](docs/15-PUBLIC-DEMO.md)
-- [Provisional Review Results](docs/15-PROVISIONAL-REVIEW-RESULTS.md)
+- [Provisional Review Results](docs/18-PROVISIONAL-REVIEW-RESULTS.md)
 - [v0.7.0 Live Semantic Review](docs/16-V070-SEMANTIC-REVIEW.md)
+- [v0.7.0 Human Review Worksheet](docs/17-V070-HUMAN-REVIEW-WORKSHEET.md)
 - [Public evaluation evidence](evaluation/public/README.md)
 
 ## Limitations
@@ -156,5 +158,8 @@ python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 - Session request limits and cooldowns apply to one browser session. They are not authentication and they are not a global rate limit.
 - Questions that require generation are sent to the configured external model provider. The application does not claim that the provider never retains those questions.
 - Human review of the v0.6.0 retest has not started. All 24 worksheet cases are `NOT REVIEWED`.
-- A provisional AI-assisted review of the v0.6.0 retest is recorded in `docs/15-PROVISIONAL-REVIEW-RESULTS.md` as PASS=19, PARTIAL=5, FAIL=0. That review is not independent human verification.
+- Automated scoring, AI-assisted semantic review, and independent human review are separate records. Automated PARTIAL scores are not passes. AI-assisted grades are not human decisions.
+- A provisional AI-assisted review of the v0.6.0 retest is recorded in `docs/18-PROVISIONAL-REVIEW-RESULTS.md` as PASS=19, PARTIAL=5, FAIL=0. That review is not independent human verification.
 - An AI-assisted review of the v0.7.0 retest is recorded in `docs/16-V070-SEMANTIC-REVIEW.md` as SEMANTIC_PASS=24, SEMANTIC_PARTIAL=0, SEMANTIC_FAIL=0. That review is not independent human verification. Automated scores for that run remain PASS=2, PARTIAL=22, FAIL=0.
+- Independent human review of the v0.7.0 answers is prepared in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases are `NOT REVIEWED`.
+- The automated test suite currently reports 177 passed. Exact Gemini request and retry counts for the v0.6.0 and v0.7.0 live retests were not captured by the runner.

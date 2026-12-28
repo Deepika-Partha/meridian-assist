@@ -4,7 +4,9 @@ This directory is the sanitized evaluation package for a public repository.
 
 Original local run artifacts remain under `evaluation/runs/<run_id>/`. Those directories are ignored by Git and were not modified when this package was created.
 
-This package contains dataset versions, methodology, and recorded summaries. It does not contain API keys, `.env` values, or a claim that automated scores replace human review.
+The JSON and Markdown files named for a run ID are derived copies of the original local artifacts. They preserve the original questions, assistant responses, statuses, citations, automated scores, run IDs, and application versions. They are not new evaluation runs.
+
+This package does not contain API keys or `.env` values. Automated scores do not replace AI-assisted semantic review or independent human review.
 
 ## Contents
 
@@ -13,6 +15,18 @@ This package contains dataset versions, methodology, and recorded summaries. It 
 - [Baseline summary](baseline-summary.md)
 - [Smoke and retest summaries](other-runs.md)
 - [Local artifact hashes](artifact-hashes.json)
+- [Baseline responses](baseline-20261228T024324Z-4c19f9aa-results.json)
+- [Baseline report](baseline-20261228T024324Z-4c19f9aa-report.md)
+- [v0.6.0 retest responses](retest-v060-20261228T025713Z-e86314e9-results.json)
+- [v0.6.0 retest report](retest-v060-20261228T025713Z-e86314e9-report.md)
+- [v0.7.0 retest responses](retest-v070-20261228T031330Z-03033b93-results.json)
+- [v0.7.0 retest report](retest-v070-20261228T031330Z-03033b93-report.md)
+
+## Review records
+
+- Automated scores are preserved in the derived response copies.
+- AI-assisted semantic review of the v0.7.0 run is in `docs/16-V070-SEMANTIC-REVIEW.md`.
+- Independent human review of the v0.7.0 run is prepared in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases remain `NOT REVIEWED`.
 
 ## Reproduction
 

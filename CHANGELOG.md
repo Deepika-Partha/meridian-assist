@@ -54,7 +54,7 @@ All notable changes to Meridian Assist are documented in this file.
 - Sanitized public evaluation evidence in `evaluation/public/`. Original local run artifacts were not modified.
 - Public demonstration notes in `docs/15-PUBLIC-DEMO.md`. No deployment, GitHub push, or live Gemini call was made.
 - Automated tests after public-demo preparation: 166 passed.
-- Provisional AI-assisted review of retest `20261228T025713Z-e86314e9` recorded in `docs/15-PROVISIONAL-REVIEW-RESULTS.md`: PASS=19, PARTIAL=5, FAIL=0. These grades are not independent human verification. The worksheet remains `NOT REVIEWED` for all 24 cases. Original responses and evaluation artifacts were not modified.
+- Provisional AI-assisted review of retest `20261228T025713Z-e86314e9` recorded in `docs/18-PROVISIONAL-REVIEW-RESULTS.md`: PASS=19, PARTIAL=5, FAIL=0. These grades are not independent human verification. The worksheet remains `NOT REVIEWED` for all 24 cases. Original responses and evaluation artifacts were not modified. The review was later renamed from `docs/15-PROVISIONAL-REVIEW-RESULTS.md` to resolve the duplicate DOC-015 filename.
 - Application version is `0.7.0`.
 - Retrieval now reserves meal, lodging, and submission sections for each allowed expense-policy version when the question names those topics. The 0.08 ranking threshold is unchanged.
 - Unresolved historical expense questions now return a constructed `HUMAN_REVIEW_REQUIRED` answer that states the retrieved meal and submission rules, does not guarantee reimbursement, and refers eligibility to Finance Operations.
@@ -68,6 +68,10 @@ All notable changes to Meridian Assist are documented in this file.
 - The v0.7.0 runner did not persist Gemini request or retry counters. No case recorded an execution error.
 - Original smoke, baseline, and v0.6.0 retest artifacts were not modified. An AI-assisted semantic review of the v0.7.0 run is recorded in `docs/16-V070-SEMANTIC-REVIEW.md`: SEMANTIC_PASS=24, SEMANTIC_PARTIAL=0, SEMANTIC_FAIL=0. Those grades are not independent human verification. The worksheet remains `NOT REVIEWED` for all 24 cases.
 - Automated tests during this live-evaluation pass: 177 passed.
+- Sanitized public copies of the baseline, v0.6.0 retest, and v0.7.0 retest responses were added under `evaluation/public/`. Original local run artifacts were not modified.
+- v0.7.0 human-review worksheet `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` prepared. All 24 cases are `NOT REVIEWED`.
+- The provisional v0.6.0 review was renamed to `docs/18-PROVISIONAL-REVIEW-RESULTS.md` so DOC-015 refers only to the public-demo document.
+- Exact Gemini request and retry counts for the v0.6.0 and v0.7.0 live retests were not captured.
 
 ## [0.4.1] - 2026-12-27
 

@@ -28,7 +28,7 @@ The following changes were implemented and checked with automated tests, an offl
 
 ## 3. Recommended next steps
 
-1. Complete `docs/13-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases are `NOT REVIEWED`.
+1. Complete independent human review. `docs/13-HUMAN-REVIEW-WORKSHEET.md` covers the v0.6.0 retest. `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` covers the v0.7.0 retest. All cases in both worksheets are `NOT REVIEWED`.
 2. Keep the original baseline scored under v1.0 and later retests scored under v2.0. Do not overwrite `20261228T024233Z-a571d934`, `20261228T024324Z-4c19f9aa`, `20261228T025713Z-e86314e9`, or `20261228T031330Z-03033b93`.
 3. Treat live run `20261228T031330Z-03033b93` as the v0.7.0 retest. Automated scores remain PASS=2, PARTIAL=22, FAIL=0. The AI-assisted review is not independent human verification.
 4. Add evaluation counters for generation requests, validation retries, model configuration, API errors, and per-case request counts. Do not rewrite historical artifacts.
@@ -52,3 +52,5 @@ The following changes were implemented and checked with automated tests, an offl
 - [Deployment Readiness Audit](14-DEPLOYMENT-READINESS.md)
 - [Public Demonstration Preparation](15-PUBLIC-DEMO.md)
 - [v0.7.0 Live Semantic Review](16-V070-SEMANTIC-REVIEW.md)
+- [v0.7.0 Human Review Worksheet](17-V070-HUMAN-REVIEW-WORKSHEET.md)
+- [Provisional Review Results](18-PROVISIONAL-REVIEW-RESULTS.md)

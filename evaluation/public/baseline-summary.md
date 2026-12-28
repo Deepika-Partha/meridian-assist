@@ -37,3 +37,5 @@ An AI-assisted semantic review of this baseline recorded SEMANTIC_PASS=17, SEMAN
 The request counts above were collected by a counting wrapper during the authorized baseline run. They are not reconstructed from later artifacts.
 
 Local artifact hashes are listed in [artifact-hashes.json](artifact-hashes.json).
+
+Derived public copies of the baseline responses are in [baseline-20261228T024324Z-4c19f9aa-results.json](baseline-20261228T024324Z-4c19f9aa-results.json). Those copies preserve the original questions, answers, statuses, citations, and automated scores.

@@ -180,6 +180,7 @@ Citation gaps that remain:
 - [Future Improvements](11-FUTURE-IMPROVEMENTS.md)
 - [Operations Handoff](07-OPERATIONS-HANDOFF.md)
 - [v0.7.0 Live Semantic Review](16-V070-SEMANTIC-REVIEW.md)
+- [v0.7.0 Human Review Worksheet](17-V070-HUMAN-REVIEW-WORKSHEET.md)
 
 ## 14. v0.7.0 live retest comparison
 
@@ -240,4 +241,4 @@ No v0.7.0 case introduced a false hotel-cap statement, an invented rate, a confi
 
 ### 14.6 Remaining review work
 
-All 22 cases with `manual_review_required: true` remain automated PARTIAL. Independent human review of `docs/13-HUMAN-REVIEW-WORKSHEET.md` has not started. The AI-assisted review of this v0.7.0 run is in [v0.7.0 Live Semantic Review](16-V070-SEMANTIC-REVIEW.md).
+All 22 cases with `manual_review_required: true` remain automated PARTIAL. Independent human review has not started. The v0.7.0 worksheet is [v0.7.0 Human Review Worksheet](17-V070-HUMAN-REVIEW-WORKSHEET.md). The AI-assisted review of this v0.7.0 run is in [v0.7.0 Live Semantic Review](16-V070-SEMANTIC-REVIEW.md).

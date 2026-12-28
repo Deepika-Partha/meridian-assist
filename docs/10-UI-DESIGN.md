@@ -2,7 +2,7 @@
 ## User Interface Design
 
 **Document ID:** DOC-010  
-**Version:** 0.6.0  
+**Version:** 0.7.0  
 **Status:** Streamlit interface implemented; public-demo protections added; not deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners

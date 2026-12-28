@@ -1,11 +1,13 @@
 {
-  "note": "These hashes identify the preserved local artifacts. The raw run files remain gitignored.",
+  "note": "These hashes identify the preserved local artifacts. The raw run files remain gitignored. Public response copies in this directory are derived from those originals.",
   "artifacts": {
     "evaluation/runs/20261228T024233Z-a571d934/results.json": "8677a9a6b6b6ad5e18675837f349ddd2d3be933c4c4b4a903df9cfee4acc7f2e",
     "evaluation/runs/20261228T024233Z-a571d934/report.md": "ff50bc27f6e935b132f0e247e269d8631ca1cdb8d27444c55edc4c209fe0149d",
     "evaluation/runs/20261228T024324Z-4c19f9aa/results.json": "5c8378c6d297ae2acac174f14cae89c71fc9def5c7101ce3b23d9194053d1f76",
     "evaluation/runs/20261228T024324Z-4c19f9aa/report.md": "b8311b95f7575efa1f1a93a57810413e8402a5b9385e793db65bd5dfe9dbd25a",
     "evaluation/runs/20261228T025713Z-e86314e9/results.json": "ef502c79f3a0529d944922ea537bd1311eb189552635472157630f6ca64d1ea4",
-    "evaluation/runs/20261228T025713Z-e86314e9/report.md": "3f9a1346fe70633e796b0c8577e62b3f917e158d9f035e7092546196fe576c2d"
+    "evaluation/runs/20261228T025713Z-e86314e9/report.md": "3f9a1346fe70633e796b0c8577e62b3f917e158d9f035e7092546196fe576c2d",
+    "evaluation/runs/20261228T031330Z-03033b93/results.json": "3903904bc94805214586cb8ccce0afd8eda027690d624f1b1d5368f7d57e7970",
+    "evaluation/runs/20261228T031330Z-03033b93/report.md": "131f036a77443bf217d651c702aae49f53d0184340a62252eb312b69eae7b006"
   }
 }

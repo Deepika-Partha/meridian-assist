@@ -1,7 +1,7 @@
 # Meridian Assist
 ## Provisional Review Results
 
-**Document ID:** DOC-015-REVIEW  
+**Document ID:** DOC-018  
 **Version:** 0.6.0  
 **Status:** Provisional AI-assisted review recorded; not independent human verification  
 **Project:** Meridian Assist  
@@ -17,7 +17,7 @@ These grades are AI-assisted judgments. They are not independent human verificat
 
 The original assistant responses remain in `evaluation/runs/20261228T025713Z-e86314e9/results.json` and `docs/13-HUMAN-REVIEW-WORKSHEET.md`. This document does not rewrite those responses. The worksheet still marks every human decision `NOT REVIEWED`.
 
-The requested filename is `docs/15-PROVISIONAL-REVIEW-RESULTS.md`. `docs/15-PUBLIC-DEMO.md` already exists and was left unchanged.
+This review was first recorded as `docs/15-PROVISIONAL-REVIEW-RESULTS.md`. It was later renamed to `docs/18-PROVISIONAL-REVIEW-RESULTS.md` so that `docs/15-PUBLIC-DEMO.md` remains the only DOC-015 document. The grades themselves were not changed.
 
 ## 2. Run identification
 

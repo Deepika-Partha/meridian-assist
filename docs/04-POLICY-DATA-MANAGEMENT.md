@@ -2,8 +2,8 @@
 ## Policy Data Management
 
 **Document ID:** DOC-004  
-**Version:** 0.2.0  
-**Status:** Ingestion and retrieval indexing implemented  
+**Version:** 0.7.0  
+**Status:** Ingestion and retrieval indexing implemented; source policy files remain unchanged  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 

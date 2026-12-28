@@ -53,6 +53,8 @@ The historical run artifacts should remain unchanged when that enhancement is ad
 
 ## 4. Deployment blockers
 
+These blockers were recorded at the time of the original audit. Later preparation is summarized in section 11. Independent human review remains incomplete.
+
 1. Independent human review of all 24 retest cases is not complete. `docs/13-HUMAN-REVIEW-WORKSHEET.md` marks every case `NOT REVIEWED`.
 2. No hosting configuration exists. There is no `Dockerfile`, `Procfile`, `runtime.txt`, or Streamlit Cloud manifest.
 3. `requirements.txt` lists packages without versions, so a later install can change Streamlit, `google-genai`, or scikit-learn behavior.
@@ -101,3 +103,16 @@ After this audit, the repository was prepared for Streamlit Community Cloud with
 - [Future Improvements](11-FUTURE-IMPROVEMENTS.md)
 - [UI Design](10-UI-DESIGN.md)
 - [Public Demonstration Preparation](15-PUBLIC-DEMO.md)
+- [v0.7.0 Human Review Worksheet](17-V070-HUMAN-REVIEW-WORKSHEET.md)
+
+## 11. Current release status
+
+This section records the repository state after later preparation. It does not rewrite the original audit findings in sections 1 through 8.
+
+- Application version is `0.7.0`.
+- `requirements.txt` now pins dependency versions.
+- Session-level demo limits exist. They are not authentication and they are not a global rate limit.
+- Sanitized public copies of the baseline, v0.6.0 retest, and v0.7.0 retest responses are in `evaluation/public/`. Original run directories remain gitignored.
+- Live v0.7.0 run `20261228T031330Z-03033b93` is recorded. Automated scores are PASS=2, PARTIAL=22, FAIL=0. Exact Gemini request counts were not captured.
+- Independent human review remains incomplete. Both `docs/13-HUMAN-REVIEW-WORKSHEET.md` and `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` mark every case `NOT REVIEWED`.
+- The project has not been deployed. There is still no named operational owner for the Gemini key or quota.

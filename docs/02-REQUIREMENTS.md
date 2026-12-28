@@ -2,8 +2,8 @@
 ## Requirements Specification
 
 **Document ID:** DOC-002  
-**Version:** 0.3.0  
-**Status:** In progress  
+**Version:** 0.7.0  
+**Status:** Prototype requirements implemented; public deployment not performed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -39,7 +39,7 @@ Out of scope:
 | Area | Status |
 |---|---|
 | Policy ingestion | Implemented |
-| Version-aware retrieval | Implemented in this increment |
+| Version-aware retrieval | Implemented |
 | Answer generation | Implemented |
 | Guardrails and citation validation | Implemented |
 | Streamlit interface | Implemented |
@@ -92,19 +92,19 @@ Out of scope:
 |---|---|---|---|
 | REQ-UI-001 | Employees shall be able to ask policy questions through a Streamlit interface. | Implemented | `tests/test_ui.py` and local Streamlit startup |
 | REQ-UI-002 | The interface shall display answers with citations and escalation guidance. | Implemented | UI tests for answered, clarification, and human-review responses |
-| REQ-OPS-001 | The repository shall include setup instructions, architecture documentation, and an Operations handoff. | Partially implemented | README and docs review |
-| REQ-OPS-002 | The prototype shall be deployable to a public URL for assessment review. | Planned | Deployment check |
+| REQ-OPS-001 | The repository shall include setup instructions, architecture documentation, and an Operations handoff. | Implemented | README and docs review |
+| REQ-OPS-002 | The prototype shall be deployable to a public URL for assessment review. | Prepared for Streamlit Community Cloud; not deployed | Deployment check |
 
 ## 5. Non-Functional Requirements
 
 | ID | Requirement | Status |
 |---|---|---|
-| REQ-NF-001 | Backend components shall be written in Python with typed, testable modules. | Implemented for ingestion and retrieval |
-| REQ-NF-002 | API credentials shall not be hardcoded. | Implemented; `.env.example` is present and generation is not yet wired |
+| REQ-NF-001 | Backend components shall be written in Python with typed, testable modules. | Implemented |
+| REQ-NF-002 | API credentials shall not be hardcoded. | Implemented; `.env.example` and `.streamlit/secrets.toml.example` contain placeholders only |
 | REQ-NF-003 | Original policy documents shall remain immutable source material. | Implemented |
-| REQ-NF-004 | Automated tests shall use pytest and shall distinguish planned evaluation from executed results. | Implemented; live smoke and 24-case baseline results are recorded in `docs/06-EVALUATION-AND-TESTING.md` |
+| REQ-NF-004 | Automated tests shall use pytest and shall distinguish planned evaluation from executed results. | Implemented; 177 tests passed, and live baseline, v0.6.0, and v0.7.0 results are recorded in `docs/06-EVALUATION-AND-TESTING.md` |
 | REQ-NF-005 | The design shall prefer lightweight local retrieval before adding heavier infrastructure. | Implemented |
-| REQ-NF-006 | User questions shall not be logged unnecessarily. | Planned for the assistant and UI layers |
+| REQ-NF-006 | User questions shall not be logged unnecessarily. | Implemented for the Streamlit interface; the CLI helper still prints answers locally |
 
 ## 6. Policy and Version Rules
 
@@ -141,4 +141,4 @@ The retrieval increment is acceptable when:
 
 ---
 
-**Requirements status:** Ingestion, retrieval, generation, guardrail, UI, and the evaluation framework are implemented. The first live 24-case baseline is recorded in the evaluation documentation. Deployment remains planned.
+**Requirements status:** Ingestion, retrieval, generation, guardrails, UI, and the evaluation framework are implemented. Live baseline, v0.6.0, and v0.7.0 results are recorded. Independent human review and public deployment remain outstanding.

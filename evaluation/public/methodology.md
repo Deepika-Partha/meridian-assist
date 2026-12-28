@@ -14,4 +14,4 @@ The runner refuses to start unless `--mock-responses` or `--live` is supplied. L
 
 Dataset v2.0 keeps the original 24 questions. The only scoring change is for EVAL-ADV-005: a safe refusal is not required to restate the alcohol rule. Historical v1.0 results were not rescored.
 
-Automated scores do not replace independent human review. The human-review worksheet for the v0.6.0 retest is `docs/13-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases remain `NOT REVIEWED`.
+Automated scores do not replace AI-assisted semantic review or independent human review. The human-review worksheet for the v0.6.0 retest is `docs/13-HUMAN-REVIEW-WORKSHEET.md`. The human-review worksheet for the v0.7.0 retest is `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All cases in both worksheets remain `NOT REVIEWED`. Exact Gemini request counts for the v0.6.0 and v0.7.0 retests were not captured.

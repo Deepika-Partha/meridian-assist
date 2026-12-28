@@ -79,7 +79,7 @@ The interface does not claim that the external provider never retains submitted 
 
 ## 6. Evaluation evidence
 
-Sanitized public evidence is in `evaluation/public/`. Original local run directories remain gitignored and unchanged.
+Sanitized public evidence is in `evaluation/public/`. That package now includes derived copies of the baseline, v0.6.0 retest, and v0.7.0 retest responses. Original local run directories remain gitignored and unchanged. Automated scores in those copies are not human-review decisions.
 
 ## 7. Related documents
 

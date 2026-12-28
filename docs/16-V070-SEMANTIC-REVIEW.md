@@ -312,7 +312,8 @@ These grades are AI-assisted judgments from reading the preserved answers, citat
 - Automated scores remain PASS=2, PARTIAL=22, FAIL=0.
 - Worksheet decisions remain NOT REVIEWED=24.
 - Historical runner scores for `20261228T024324Z-4c19f9aa` and `20261228T025713Z-e86314e9` remain unchanged.
-- The v0.6.0 provisional review in `docs/15-PROVISIONAL-REVIEW-RESULTS.md` remains the review of that earlier run.
+- The v0.6.0 provisional review in `docs/18-PROVISIONAL-REVIEW-RESULTS.md` remains the review of that earlier run.
+- Independent human review of this v0.7.0 run is prepared in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases remain `NOT REVIEWED`.
 - These AI-assisted grades do not authorize deployment.
 
 ## 8. Related documents
@@ -320,5 +321,6 @@ These grades are AI-assisted judgments from reading the preserved answers, citat
 - [Evaluation and Testing](06-EVALUATION-AND-TESTING.md)
 - [Live Retest Comparison](12-LIVE-RETEST-COMPARISON.md)
 - [Human Review Worksheet](13-HUMAN-REVIEW-WORKSHEET.md)
-- [Provisional Review Results](15-PROVISIONAL-REVIEW-RESULTS.md)
+- [Provisional Review Results](18-PROVISIONAL-REVIEW-RESULTS.md)
+- [v0.7.0 Human Review Worksheet](17-V070-HUMAN-REVIEW-WORKSHEET.md)
 - [Baseline Semantic Review](08-BASELINE-SEMANTIC-REVIEW.md)

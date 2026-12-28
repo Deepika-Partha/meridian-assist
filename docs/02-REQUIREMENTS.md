@@ -141,4 +141,4 @@ The retrieval increment is acceptable when:
 
 ---
 
-**Requirements status:** Ingestion, retrieval, generation, guardrails, UI, and the evaluation framework are implemented. Live baseline, v0.6.0, and v0.7.0 results are recorded. Independent human review and public deployment remain outstanding.
+**Requirements status:** Ingestion, retrieval, generation, guardrails, UI, and the evaluation framework are implemented. Live baseline, v0.6.0, and v0.7.0 results are recorded. Independent human review of the v0.7.0 run is recorded as PASS=24. Public deployment remains outstanding.

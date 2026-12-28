@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-005  
 **Version:** 0.7.0  
-**Status:** Generation and guardrails implemented; v0.7.0 live retest recorded; independent human review not started  
+**Status:** Generation and guardrails implemented; v0.7.0 live retest and independent human review recorded  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -138,7 +138,7 @@ These tests use a scripted model client. They verify application behavior, not l
 
 - A live 24-case baseline, a v0.6.0 retest, and a v0.7.0 retest were executed against `gemini-3.5-flash-lite`. Official scores are recorded in the evaluation documentation. Automated PARTIAL scores are not passes.
 - Semantic grounding is not fully proven by citation-ID checks.
-- The 0.7.0 constructed answers were exercised in live run `20261228T031330Z-03033b93`. Independent human review has not confirmed those answers.
+- The 0.7.0 constructed answers were exercised in live run `20261228T031330Z-03033b93`. Independent human review of that run is recorded as PASS=24.
 - Override handling now answers a remaining legitimate policy question when evidence supports it. An override that does not leave a supported policy question is still refused.
 - Numeric claim checks can miss paraphrased invented amounts that do not match the monitored patterns.
 - Department suggestion is heuristic.

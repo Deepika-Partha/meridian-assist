@@ -114,5 +114,5 @@ This section records the repository state after later preparation. It does not r
 - Session-level demo limits exist. They are not authentication and they are not a global rate limit.
 - Sanitized public copies of the baseline, v0.6.0 retest, and v0.7.0 retest responses are in `evaluation/public/`. Original run directories remain gitignored.
 - Live v0.7.0 run `20261228T031330Z-03033b93` is recorded. Automated scores are PASS=2, PARTIAL=22, FAIL=0. Exact Gemini request counts were not captured.
-- Independent human review remains incomplete. Both `docs/13-HUMAN-REVIEW-WORKSHEET.md` and `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` mark every case `NOT REVIEWED`.
+- Independent human review of the v0.7.0 worksheet is recorded as PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.
 - The project has not been deployed. There is still no named operational owner for the Gemini key or quota.

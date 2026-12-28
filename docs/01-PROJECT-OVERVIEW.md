@@ -4,7 +4,7 @@
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners (fictional)  
 **Project Type:** AI-Powered Employee Policy Assistant  
-**Status:** Prototype implemented; v0.7.0 live retest recorded; independent human review and deployment pending  
+**Status:** Prototype implemented; v0.7.0 live retest and independent human review recorded; deployment pending  
 **Version:** 0.7.0
 
 ---
@@ -118,4 +118,4 @@ The prototype will be considered ready for handoff when:
 ---
 
 **Document status:** Updated to reflect the implemented v0.7.0 prototype. Historical planning language above is retained as the original project intent.  
-**Next review:** After independent human review of the v0.7.0 live answers.
+**Next review:** After any later authorized deployment decision.

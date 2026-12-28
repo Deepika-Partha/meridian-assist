@@ -72,6 +72,9 @@ All notable changes to Meridian Assist are documented in this file.
 - v0.7.0 human-review worksheet `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` prepared. All 24 cases are `NOT REVIEWED`.
 - The provisional v0.6.0 review was renamed to `docs/18-PROVISIONAL-REVIEW-RESULTS.md` so DOC-015 refers only to the public-demo document.
 - Exact Gemini request and retry counts for the v0.6.0 and v0.7.0 live retests were not captured.
+- Independent human review of live run `20261228T031330Z-03033b93` is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`: PASS=24, PARTIAL=0, FAIL=0, UNCERTAIN=0, NOT REVIEWED=0. Each case has reviewer notes dated 2026-12-27.
+- Automated runner scores for that run remain PASS=2, PARTIAL=22, FAIL=0. A PARTIAL automated score is not a pass. The human PASS decisions do not rewrite `results.json`.
+- The v0.6.0 worksheet `docs/13-HUMAN-REVIEW-WORKSHEET.md` remains `NOT REVIEWED` for all 24 cases.
 
 ## [0.4.1] - 2026-12-27
 

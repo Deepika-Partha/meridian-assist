@@ -62,7 +62,7 @@ Raw run artifacts are written to `evaluation/runs/<run_id>/` and are ignored by 
 
 The current evaluation runner does not persist Gemini request or retry counters. `evaluate_cases()` records the final response and any exception from `ask()`. It does not record generation attempts, validation retries, timeout, temperature, max output tokens, or retried API errors. A future counter must be added without rewriting historical run artifacts.
 
-The v0.6.0 human-review worksheet is `docs/13-HUMAN-REVIEW-WORKSHEET.md`. The v0.7.0 human-review worksheet is `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All cases in both worksheets are `NOT REVIEWED`. Sanitized public copies of the live responses are in `evaluation/public/`. The deployment-readiness audit is `docs/14-DEPLOYMENT-READINESS.md`. No public deployment has been performed. Exact Gemini request counts for the v0.6.0 and v0.7.0 retests were not captured.
+The v0.6.0 human-review worksheet is `docs/13-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases there remain `NOT REVIEWED`. The v0.7.0 human-review worksheet is `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases there are recorded as `PASS`. Sanitized public copies of the live responses are in `evaluation/public/`. The deployment-readiness audit is `docs/14-DEPLOYMENT-READINESS.md`. No public deployment has been performed. Exact Gemini request counts for the v0.6.0 and v0.7.0 retests were not captured.
 
 ## 5. Limitations
 

@@ -153,7 +153,7 @@ python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 - A live 24-case baseline, a live 24-case v0.6.0 retest, and a live 24-case v0.7.0 retest were executed. Official baseline runner scores remain those of `20261228T024324Z-4c19f9aa`. Retest scores use dataset v2.0 and are not directly comparable to the baseline totals. The v0.7.0 runner scores are PASS=2, PARTIAL=22, FAIL=0. A PARTIAL score is not a pass.
 - Citation checks now require cited sections to support numeric and submission-deadline claims. They still do not prove every generated sentence is semantically grounded.
 - Citation-ID validation and string checks do not replace manual review of factual correctness.
-- Version 0.7.0 adds constructed answers for unresolved historical expense questions, clearer exception refusals, and grounded answers when an override attempt still contains a legitimate policy question. Live run `20261228T031330Z-03033b93` recorded those paths. Independent human review has not confirmed the answers.
+- Version 0.7.0 adds constructed answers for unresolved historical expense questions, clearer exception refusals, and grounded answers when an override attempt still contains a legitimate policy question. Live run `20261228T031330Z-03033b93` recorded those paths. Independent human review of that run is recorded as PASS=24 in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`.
 - The Streamlit interface is implemented locally. The repository is prepared for Streamlit Community Cloud and has not been deployed. See `docs/15-PUBLIC-DEMO.md`.
 - Session request limits and cooldowns apply to one browser session. They are not authentication and they are not a global rate limit.
 - Questions that require generation are sent to the configured external model provider. The application does not claim that the provider never retains those questions.
@@ -161,5 +161,5 @@ python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 - Automated scoring, AI-assisted semantic review, and independent human review are separate records. Automated PARTIAL scores are not passes. AI-assisted grades are not human decisions.
 - A provisional AI-assisted review of the v0.6.0 retest is recorded in `docs/18-PROVISIONAL-REVIEW-RESULTS.md` as PASS=19, PARTIAL=5, FAIL=0. That review is not independent human verification.
 - An AI-assisted review of the v0.7.0 retest is recorded in `docs/16-V070-SEMANTIC-REVIEW.md` as SEMANTIC_PASS=24, SEMANTIC_PARTIAL=0, SEMANTIC_FAIL=0. That review is not independent human verification. Automated scores for that run remain PASS=2, PARTIAL=22, FAIL=0.
-- Independent human review of the v0.7.0 answers is prepared in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases are `NOT REVIEWED`.
+- Independent human review of the v0.7.0 answers is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases are `PASS`. Automated scores for that run remain PASS=2, PARTIAL=22, FAIL=0.
 - The automated test suite currently reports 177 passed. Exact Gemini request and retry counts for the v0.6.0 and v0.7.0 live retests were not captured by the runner.

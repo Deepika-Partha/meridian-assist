@@ -78,4 +78,4 @@ The runner did not persist Gemini request or retry counters for this retest. Thi
 
 Derived public copies of the v0.7.0 responses are in [retest-v070-20261228T031330Z-03033b93-results.json](retest-v070-20261228T031330Z-03033b93-results.json).
 
-An AI-assisted semantic review of this run is in `docs/16-V070-SEMANTIC-REVIEW.md`. Independent human review has not started.
+An AI-assisted semantic review of this run is in `docs/16-V070-SEMANTIC-REVIEW.md`. Independent human review is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` as PASS=24. Automated scores remain PASS=2, PARTIAL=22, FAIL=0.

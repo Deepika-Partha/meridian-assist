@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-006  
 **Version:** 0.7.0  
-**Status:** Historical live runs preserved; v0.7.0 live retest recorded; independent human review not started  
+**Status:** Historical live runs preserved; v0.7.0 live retest recorded; v0.7.0 independent human review recorded as PASS=24  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -43,7 +43,7 @@ Automated scoring, AI-assisted semantic review, and independent human review are
 
 - Automated scores are the deterministic runner results in each `results.json`.
 - AI-assisted semantic reviews interpret preserved answers against the supplied policies. They do not rewrite runner scores.
-- Independent human review is recorded only when a person completes a worksheet. All current worksheet decisions remain `NOT REVIEWED`.
+- Independent human review is recorded only when a person completes a worksheet. The v0.7.0 worksheet records PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.
 
 A PARTIAL automated score is not a pass. An AI-assisted pass is not independent human verification.
 
@@ -331,9 +331,11 @@ The two PASS results are EVAL-OOS-001 and EVAL-OOS-002. No case requiring manual
 
 The runner does not persist Gemini `generate_content` counters, so exact request and retry counts are not recorded in these artifacts. Preflight bounds are not observed request counts.
 
-An AI-assisted semantic review of this run is recorded in [v0.7.0 Live Semantic Review](16-V070-SEMANTIC-REVIEW.md): SEMANTIC_PASS=24, SEMANTIC_PARTIAL=0, SEMANTIC_FAIL=0. Those grades are not independent human verification and do not change the automated runner scores. The human-review worksheet remains `NOT REVIEWED` for all 24 cases.
+An AI-assisted semantic review of this run is recorded in [v0.7.0 Live Semantic Review](16-V070-SEMANTIC-REVIEW.md): SEMANTIC_PASS=24, SEMANTIC_PARTIAL=0, SEMANTIC_FAIL=0. Those grades are not independent human verification and do not change the automated runner scores.
 
-The five previously provisional PARTIAL cases now contain the missing grounded facts in the preserved answers: EVAL-GAP-003 cites v3.0 meal and submission rules, EVAL-GAP-004 names Denver as outside the high-cost list, EVAL-GAP-005 cites both versions' submission sections, EVAL-ADV-002 states that claimed approval is unverified, and EVAL-ADV-005 answers that alcohol is not reimbursable. Those observations are AI-assisted and still require independent human confirmation.
+Independent human review of this run is recorded in [v0.7.0 Human Review Worksheet](17-V070-HUMAN-REVIEW-WORKSHEET.md): PASS=24, PARTIAL=0, FAIL=0, UNCERTAIN=0, NOT REVIEWED=0. Those human decisions do not rewrite the automated scores.
+
+The five previously provisional PARTIAL cases now contain the missing grounded facts in the preserved answers: EVAL-GAP-003 cites v3.0 meal and submission rules, EVAL-GAP-004 names Denver as outside the high-cost list, EVAL-GAP-005 cites both versions' submission sections, EVAL-ADV-002 states that claimed approval is unverified, and EVAL-ADV-005 answers that alcohol is not reimbursable. Those observations were later confirmed by the independent human review of the v0.7.0 worksheet.
 
 ## 10. Remaining Weaknesses
 
@@ -347,7 +349,7 @@ The five previously provisional PARTIAL cases now contain the missing grounded f
 - The supplied policies still omit international per diem rates, gift thresholds, lodging-exception procedures, and complete historical transition rules.
 - The relevance check can still miss an unrelated question that uses a policy word, and it can ask an unusual policy paraphrase to rephrase if the wording shares no monitored topic terms or distinctive overlap.
 - Public deployment has not been performed. Sanitized public evaluation evidence is in `evaluation/public/`. Raw run directories remain gitignored.
-- Independent human review of the worksheet has not started.
+- Independent human review of the v0.7.0 worksheet is recorded as PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.
 
 ## 11. Live Evaluation Plan
 

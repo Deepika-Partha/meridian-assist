@@ -307,4 +307,4 @@ Policy changes should be documented and tested before they are treated as applic
 
 **Analysis status:** Complete for the four supplied documents.  
 **Implementation status:** Policy loading, version-aware retrieval, grounded generation, guardrails, the Streamlit interface, and evaluation are implemented. Original policy files remain unchanged.  
-**Next milestone:** Independent human review of live retest `20261228T025713Z-e86314e9`.
+**Next milestone:** Independent human review of the v0.7.0 live retest is recorded as PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.

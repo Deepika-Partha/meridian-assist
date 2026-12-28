@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-011  
 **Version:** 0.7.0  
-**Status:** v0.7.0 live retest recorded; independent human review still needed  
+**Status:** v0.7.0 live retest and independent human review recorded; deployment still pending  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -28,11 +28,11 @@ The following changes were implemented and checked with automated tests, an offl
 
 ## 3. Recommended next steps
 
-1. Complete independent human review. `docs/13-HUMAN-REVIEW-WORKSHEET.md` covers the v0.6.0 retest. `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` covers the v0.7.0 retest. All cases in both worksheets are `NOT REVIEWED`.
+1. Independent human review of the v0.7.0 retest is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md` as PASS=24. The v0.6.0 worksheet `docs/13-HUMAN-REVIEW-WORKSHEET.md` remains `NOT REVIEWED`.
 2. Keep the original baseline scored under v1.0 and later retests scored under v2.0. Do not overwrite `20261228T024233Z-a571d934`, `20261228T024324Z-4c19f9aa`, `20261228T025713Z-e86314e9`, or `20261228T031330Z-03033b93`.
 3. Treat live run `20261228T031330Z-03033b93` as the v0.7.0 retest. Automated scores remain PASS=2, PARTIAL=22, FAIL=0. The AI-assisted review is not independent human verification.
 4. Add evaluation counters for generation requests, validation retries, model configuration, API errors, and per-case request counts. Do not rewrite historical artifacts.
-5. Complete independent human review before treating the retest as accepted quality evidence.
+5. Treat the v0.7.0 human PASS decisions as the independent review of run `20261228T031330Z-03033b93`. Automated PARTIAL scores remain unchanged.
 6. Deploy only after separate authorization. The repository is prepared for Streamlit Community Cloud and has not been deployed. Prefer a private app with invited viewers and a dedicated Gemini key with a provider-side quota. Session limits are not a global rate limit.
 
 ## 4. Remaining product limitations

@@ -26,7 +26,7 @@ This package does not contain API keys or `.env` values. Automated scores do not
 
 - Automated scores are preserved in the derived response copies.
 - AI-assisted semantic review of the v0.7.0 run is in `docs/16-V070-SEMANTIC-REVIEW.md`.
-- Independent human review of the v0.7.0 run is prepared in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases remain `NOT REVIEWED`.
+- Independent human review of the v0.7.0 run is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases are `PASS`. Automated scores remain PASS=2, PARTIAL=22, FAIL=0.
 
 ## Reproduction
 

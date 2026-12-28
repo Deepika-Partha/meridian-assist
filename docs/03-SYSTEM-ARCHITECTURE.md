@@ -447,4 +447,4 @@ Live Gemini evaluation is disabled unless `--live` is passed after explicit auth
 ---
 
 **Implementation status:** Loader, retriever, assistant, guardrails, Streamlit interface, evaluation framework, live baseline, and v0.7.0 live retest implemented.  
-**Next milestone:** Independent human review of the preserved answers, then deployment only after later authorization.
+**Next milestone:** Deployment only after later authorization. Independent human review of the v0.7.0 answers is recorded as PASS=24.

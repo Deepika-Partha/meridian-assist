@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-011  
 **Version:** 0.7.0  
-**Status:** v0.7.0 live retest and independent human review recorded; Cloud import-path fix applied  
+**Status:** v0.7.0 live retest and independent human review recorded; Streamlit Community Cloud app deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -33,7 +33,7 @@ The following changes were implemented and checked with automated tests, an offl
 3. Treat live run `20261228T031330Z-03033b93` as the v0.7.0 retest. Automated scores remain PASS=2, PARTIAL=22, FAIL=0. The AI-assisted review is not independent human verification.
 4. Add evaluation counters for generation requests, validation retries, model configuration, API errors, and per-case request counts. Do not rewrite historical artifacts.
 5. Treat the v0.7.0 human PASS decisions as the independent review of run `20261228T031330Z-03033b93`. Automated PARTIAL scores remain unchanged.
-6. Re-verify Streamlit Community Cloud startup after the `core` import-path fix. Prefer a private app with invited viewers and a dedicated Gemini key with a provider-side quota. Session limits are not a global rate limit.
+6. Keep a dedicated Gemini key with a provider-side quota for the deployed demonstration. Prefer a private app with invited viewers. Session limits are not a global rate limit.
 
 ## 4. Remaining product limitations
 

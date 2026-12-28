@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-015  
 **Version:** 0.7.0  
-**Status:** Streamlit Community Cloud launch attempted; `core` import error observed; import-path fix applied  
+**Status:** Streamlit Community Cloud demonstration deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -11,10 +11,11 @@
 
 ## 1. Purpose
 
-This document records how the repository was prepared for a Streamlit Community Cloud demonstration. The original preparation pass did not deploy the application. A later Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. This document now also records the import-path fix for that error. Successful Cloud startup after the fix is not re-verified here.
+This document records how the repository was prepared for a Streamlit Community Cloud demonstration. The original preparation pass did not deploy the application. A later Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. After the import-path fix, the demonstration is deployed at [https://deepika-partha-meridian-assist-appmain-zmvpbh.streamlit.app/](https://deepika-partha-meridian-assist-appmain-zmvpbh.streamlit.app/).
 
 ## 2. Streamlit Community Cloud compatibility
 
+- Deployed app: `https://deepika-partha-meridian-assist-appmain-zmvpbh.streamlit.app/`
 - Application entry point: `app/main.py`
 - Local command: `python -m streamlit run app/main.py`
 - Community Cloud file path: `app/main.py`

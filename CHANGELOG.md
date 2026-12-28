@@ -4,6 +4,17 @@ All notable changes to Meridian Assist are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Rewrote `README.md` as the reviewer entry point for the v0.7.0 submission. It now records the live demo URL, safety notice, architecture, evaluation records, setup, and known limitations.
+- Updated current-status statements in deployment, architecture, requirements, operations, and evaluation documentation so they no longer describe the v0.7.0 human review as incomplete or the Cloud app as unverified after the import-path fix.
+
+### Notes
+
+- Streamlit Community Cloud app: `https://deepika-partha-meridian-assist-appmain-zmvpbh.streamlit.app/`. This documentation audit observed the deployed Meridian Assist interface and prototype notice. Live policy and out-of-scope checks were reported as passed by the operator. This audit did not re-execute the full live question set.
+- Automated tests during this documentation pass: 178 passed.
+- Retrieval Recall@K, Precision@K, MRR, latency, cost, and API token metrics remain unmeasured.
+
 ### Fixed
 
 - Streamlit entrypoint `app/main.py` now inserts the repository root on `sys.path` from `__file__`. Streamlit Community Cloud launches that script with `app/` on the import path, which previously raised `ModuleNotFoundError: No module named 'core'`. The bootstrap does not use a hardcoded local or Cloud filesystem path.

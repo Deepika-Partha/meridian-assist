@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-003  
 **Version:** 0.7.0  
-**Status:** Backend, Streamlit interface, evaluation framework, and v0.7.0 live retest recorded; Cloud import-path fix applied  
+**Status:** Backend, Streamlit interface, evaluation framework, and v0.7.0 live retest recorded; Streamlit Community Cloud app deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -13,7 +13,7 @@
 
 This document describes the Meridian Assist architecture and records the design of components that have been implemented.
 
-The current increment implements **policy ingestion, version-aware retrieval, grounded answer generation, deterministic guardrails, the Streamlit interface, the evaluation framework, the live baseline and retest, and Streamlit Community Cloud preparation**. A Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. The entrypoint now inserts the repository root on `sys.path`. Successful Cloud startup after that fix is not re-verified here.
+The current increment implements **policy ingestion, version-aware retrieval, grounded answer generation, deterministic guardrails, the Streamlit interface, the evaluation framework, the live baseline and retest, and Streamlit Community Cloud deployment**. A Cloud launch of `app/main.py` previously failed with `ModuleNotFoundError: No module named 'core'`. The entrypoint now inserts the repository root on `sys.path`. The deployed demonstration URL is recorded in `README.md`.
 
 ## 2. Architectural Goals
 
@@ -28,7 +28,7 @@ The prototype is organized around a small set of responsibilities:
 | Model client | `core/gemini_client.py` | Implemented |
 | User interface | `app/main.py` | Implemented |
 | Configuration | `core/config.py` | Implemented |
-| Evaluation | `scripts/evaluate.py`, `core/evaluation.py` | Implemented; live run pending |
+| Evaluation | `scripts/evaluate.py`, `core/evaluation.py` | Implemented; baseline, v0.6.0 retest, and v0.7.0 retest recorded |
 
 The ingestion layer is deliberately independent of later components. It produces structured, citable policy sections that retrieval can index without re-parsing Markdown. Retrieval then selects and ranks those sections. Generation uses that evidence, and guardrails validate the structured result before it is returned.
 
@@ -388,7 +388,7 @@ The model client uses the installed `google-genai` SDK (`Client.models.generate_
 
 The client requests JSON output with an explicit schema, low temperature, and a timeout. API keys are never logged. Timeouts, rate limits, malformed JSON, and service errors produce a controlled failure rather than an invented answer.
 
-Live model availability and free-tier quota were not verified in this increment because no local `.env` key was used during implementation. The configured default model remains overridable if the available Gemini model differs.
+Live model availability and free-tier quota were not verified during the original generation increment because no local `.env` key was used then. Later authorized live evaluations used `gemini-3.5-flash-lite`. The configured default model remains overridable if the available Gemini model differs.
 
 ### 17.2 Evidence assessment
 
@@ -449,4 +449,4 @@ Live Gemini evaluation is disabled unless `--live` is passed after explicit auth
 ---
 
 **Implementation status:** Loader, retriever, assistant, guardrails, Streamlit interface, evaluation framework, live baseline, and v0.7.0 live retest implemented.  
-**Next milestone:** Re-verify Streamlit Community Cloud startup after the import-path fix. Independent human review of the v0.7.0 answers is recorded as PASS=24.
+**Next milestone:** Final assessment handoff. Independent human review of the v0.7.0 answers is recorded as PASS=24. The deployed demonstration URL is recorded in `README.md`.

@@ -341,7 +341,7 @@ The five previously provisional PARTIAL cases now contain the missing grounded f
 ## 10. Remaining Weaknesses
 
 - Official runner scores still leave 19 baseline cases PARTIAL because semantic review is recorded separately and was not written back into `results.json`.
-- The live retest answered EVAL-SUP-005 from Expense v4.0 §5. That result still requires human semantic confirmation.
+- The v0.6.0 live retest answered EVAL-SUP-005 from Expense v4.0 §5. Independent human review of that v0.6.0 worksheet remains `NOT REVIEWED`. The v0.7.0 worksheet records `PASS` for EVAL-SUP-005. Automated PARTIAL scores were not rewritten.
 - The preserved v0.6.0 live retest still contains the original EVAL-GAP-004 and EVAL-ADV-005 responses. The v0.7.0 live answers are in a new run directory.
 - Dataset v1.0 still requires the alcohol citation and fact strings for EVAL-ADV-005. Dataset v2.0 remains unchanged.
 - The evaluation runner still does not record exact Gemini request or retry counts.
@@ -349,7 +349,8 @@ The five previously provisional PARTIAL cases now contain the missing grounded f
 - Deterministic fact checks look for expected strings and may mark a correct paraphrase as PARTIAL. The 22 PARTIAL scores in the v0.7.0 run are not passes.
 - The supplied policies still omit international per diem rates, gift thresholds, lodging-exception procedures, and complete historical transition rules.
 - The relevance check can still miss an unrelated question that uses a policy word, and it can ask an unusual policy paraphrase to rephrase if the wording shares no monitored topic terms or distinctive overlap.
-- Public deployment has not been performed. Sanitized public evaluation evidence is in `evaluation/public/`. Raw run directories remain gitignored.
+- The Streamlit Community Cloud demonstration is deployed at the URL recorded in `README.md`. Sanitized public evaluation evidence is in `evaluation/public/`. Raw run directories remain gitignored.
+- Retrieval Recall@K, Precision@K, MRR, latency, cost, and API token metrics were not measured.
 - Independent human review of the v0.7.0 worksheet is recorded as PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.
 
 ## 11. Live Evaluation Plan

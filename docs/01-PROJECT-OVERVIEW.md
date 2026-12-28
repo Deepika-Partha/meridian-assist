@@ -4,7 +4,7 @@
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners (fictional)  
 **Project Type:** AI-Powered Employee Policy Assistant  
-**Status:** Prototype implemented; v0.7.0 live retest and independent human review recorded; Cloud import-path fix applied  
+**Status:** Prototype implemented; v0.7.0 live retest and independent human review recorded; Streamlit Community Cloud app deployed  
 **Version:** 0.7.0
 
 ---
@@ -117,5 +117,5 @@ The prototype will be considered ready for handoff when:
 
 ---
 
-**Document status:** Updated to reflect the implemented v0.7.0 prototype. Historical planning language above is retained as the original project intent.  
-**Next review:** After any later authorized deployment decision.
+**Document status:** Updated to reflect the implemented v0.7.0 prototype and the deployed Streamlit Community Cloud demonstration. Historical planning language above is retained as the original project intent.  
+**Next review:** After any later change to the deployed demonstration or evaluation record.

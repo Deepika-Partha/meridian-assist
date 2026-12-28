@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-002  
 **Version:** 0.7.0  
-**Status:** Prototype requirements implemented; public deployment not performed  
+**Status:** Prototype requirements implemented; Streamlit Community Cloud demonstration deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -43,7 +43,7 @@ Out of scope:
 | Answer generation | Implemented |
 | Guardrails and citation validation | Implemented |
 | Streamlit interface | Implemented |
-| Public deployment | Cloud launch attempted; `core` import error observed; import-path fix applied |
+| Public deployment | Streamlit Community Cloud app deployed at the URL recorded in `README.md` |
 
 ## 4. Functional Requirements
 
@@ -93,7 +93,7 @@ Out of scope:
 | REQ-UI-001 | Employees shall be able to ask policy questions through a Streamlit interface. | Implemented | `tests/test_ui.py` and local Streamlit startup |
 | REQ-UI-002 | The interface shall display answers with citations and escalation guidance. | Implemented | UI tests for answered, clarification, and human-review responses |
 | REQ-OPS-001 | The repository shall include setup instructions, architecture documentation, and an Operations handoff. | Implemented | README and docs review |
-| REQ-OPS-002 | The prototype shall be deployable to a public URL for assessment review. | Cloud launch attempted; `core` import error observed; import-path fix applied; successful Cloud startup not re-verified | Deployment check |
+| REQ-OPS-002 | The prototype shall be deployable to a public URL for assessment review. | Streamlit Community Cloud app deployed; URL recorded in `README.md` | Deployment check |
 
 ## 5. Non-Functional Requirements
 

@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-010  
 **Version:** 0.7.0  
-**Status:** Streamlit interface implemented; public-demo protections added; Cloud import-path fix applied  
+**Status:** Streamlit interface implemented; public-demo protections added; Streamlit Community Cloud app deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 

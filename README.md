@@ -1,64 +1,171 @@
 # Meridian Assist
 
-Meridian Assist is a prototype employee policy assistant for the fictional financial services firm Meridian Hall Partners. It is designed to answer routine questions about expenses, travel, records, communications, and acceptable AI use using only the supplied internal policy documents.
+Meridian Assist is a prototype employee policy assistant for the fictional financial-services firm Meridian Hall Partners. It answers routine questions about expenses, travel, records, communications, and acceptable AI use from four supplied Markdown policy documents. Answers are retrieved, version-aware, cited, and constrained by deterministic guardrails. The project is a seven-day AI Solutions Analyst assessment prototype, not a production system.
 
-The prototype prioritizes source traceability, version awareness, and clear handling of missing or ambiguous guidance. It is an assessment project and is not approved for real company data.
+## Live demo
 
-## Current status
+**Deployed app:** [https://deepika-partha-meridian-assist-appmain-zmvpbh.streamlit.app/](https://deepika-partha-meridian-assist-appmain-zmvpbh.streamlit.app/)
 
-| Component | Status |
-|---|---|
-| Policy ingestion (`core/policy_loader.py`) | Implemented |
-| Version-aware retrieval (`core/retriever.py`) | Implemented |
-| Answer generation (`core/assistant.py`) | Implemented; application version 0.7.0 |
-| Guardrails (`core/guardrails.py`) | Implemented |
-| Streamlit interface (`app/main.py`) | Implemented |
-| Evaluation framework (`scripts/evaluate.py`) | Implemented; baseline, v0.6.0 live retest, and v0.7.0 live retest recorded |
-| Public deployment | Streamlit Community Cloud launch attempted; `core` import error observed; import-path fix applied |
+**Repository:** [https://github.com/Deepika-Partha/meridian-assist](https://github.com/Deepika-Partha/meridian-assist)
 
-The current codebase can load policy sections, retrieve relevant evidence, produce a validated structured answer, and present that answer in a Streamlit interface.
+Safety notice:
 
-## Repository structure
+- This is a fictional-company demonstration.
+- It is not a production-approved enterprise AI system.
+- Gemini is the external model provider used for this demonstration. Under the fictional AI Use Policy, approved work tools are Microsoft Copilot on the firm tenant and the firm's licensed ChatGPT Enterprise workspace. Personal or free Gemini is not an approved tool.
+- Do not submit real confidential, client, financial, or personal information, including account numbers or Social Security numbers.
+- Questions that require generation are sent to Gemini. The application does not claim that the provider never retains those questions.
+- Streamlit session limits are courtesy controls for one browser session. They are not authentication, not a global rate limit, and not a provider-side Gemini quota.
+
+## Key capabilities
+
+- Load and cite the four supplied policy documents without modifying them.
+- Select Expense and Travel Policy v3.0 or v4.0 independently of similarity ranking.
+- Retrieve relevant sections with TF-IDF and reserve coverage for cross-policy and topic-specific questions.
+- Decline empty, unrelated, or uncertain questions before calling the model.
+- Escalate missing rates, unpublished procedures, exceptions, and unresolved historical applicability to the department named in the policies.
+- Generate structured answers only from retrieved evidence, then validate citations, versions, numeric claims, and approval language.
+- Present answers, citations, limitations, and escalation guidance in a Streamlit chat interface.
+
+Application version: `0.7.0`.
+
+## Architecture and request lifecycle
 
 ```text
-meridian-assist/
-├── app/                  # Streamlit UI
-├── core/
-│   ├── policy_loader.py  # Markdown ingestion and PolicySection model
-│   ├── retriever.py      # TF-IDF retrieval and version selection
-│   ├── assistant.py      # Grounded answer generation
-│   ├── guardrails.py     # Evidence assessment and response validation
-│   ├── gemini_client.py  # Gemini structured-output client
-│   ├── models.py         # Assistant response contract
-│   ├── evaluation.py     # Evaluation scoring and report helpers
-│   ├── demo_limits.py    # Session-level demonstration limits
-│   └── config.py         # Environment configuration
-├── data/policies/        # Immutable source policy documents
-├── tests/                # Pytest suite and evaluation dataset
-├── scripts/evaluate.py   # Evaluation runner
-├── evaluation/runs/      # Local timestamped evaluation reports, gitignored
-├── evaluation/public/    # Sanitized public evaluation evidence
-├── docs/                 # Project documentation and ADRs
-├── requirements.txt
-├── .python-version
-├── .env.example
-└── CHANGELOG.md
+Employee question
+        │
+        ▼
+Streamlit UI (`app/main.py`)
+        │
+        ▼
+PolicyAssistant.ask()
+        │
+        ├── load / index policy sections
+        ├── select expense-policy version
+        ├── retrieve ranked evidence
+        ├── assess relevance and short-circuit if generation is not allowed
+        ├── call Gemini only when generation is allowed
+        ├── validate structured output
+        └── return AssistantResponse
+        │
+        ▼
+UI renders status, answer, citations, limitations, and escalation
 ```
 
-## Policy sources
+`app/main.py` is a presentation layer. It does not contain policy rules. Streamlit runs that file as a script and places `app/` on `sys.path`, so the entrypoint inserts the repository root from `__file__` before importing `core`.
 
-The assistant uses these fictional source documents:
+The assistant may call Gemini once, or twice after one validation or retryable service failure. Configuration errors fail closed. Short-circuit responses do not call the model.
 
-- `data/policies/01_Expense_and_Travel_Policy_v4.0.md`
-- `data/policies/02_Expense_and_Travel_Policy_v3.0.md`
-- `data/policies/03_Records_and_Communications_Policy_v2.1.md`
-- `data/policies/04_AI_Use_Policy_v1.2.md`
+See [System Architecture](docs/03-SYSTEM-ARCHITECTURE.md) for component detail.
 
-Do not edit these files as part of application development. Both expense policy versions are retained so historical and comparison questions can be handled explicitly.
+## Technology stack
 
-## Local setup
+| Layer | Choice |
+|---|---|
+| Language | Python 3.14 locally (`.python-version`) |
+| UI | Streamlit 1.69.0 |
+| Retrieval | scikit-learn 1.10.0 TF-IDF cosine similarity |
+| Generation | `google-genai` 3.12.0, default model `gemini-3.5-flash-lite` |
+| Configuration | `python-dotenv` 1.2.5; `.env` locally, Streamlit secrets on Cloud |
+| Tests | pytest 9.2.0 |
 
-The local verification environment is Python 3.14. `.python-version` records `3.14`. Dependency versions are pinned in `requirements.txt`.
+Default generation settings: timeout `30000` ms, temperature `0.1`, max output tokens `1024`. Placeholder keys such as `xyz`, `replace_with_your_api_key`, and `your-gemini-api-key` are treated as missing.
+
+## Policy corpus and version handling
+
+The assistant uses only these fictional source files:
+
+| Document ID | File | Version | Effective date |
+|---|---|---|---|
+| POL-001 | `data/policies/01_Expense_and_Travel_Policy_v4.0.md` | 4.0 | March 1, 2026 |
+| POL-002 | `data/policies/02_Expense_and_Travel_Policy_v3.0.md` | 3.0 | January 1, 2024 |
+| POL-003 | `data/policies/03_Records_and_Communications_Policy_v2.1.md` | 2.1 | January 15, 2025 |
+| POL-004 | `data/policies/04_AI_Use_Policy_v1.2.md` | 1.2 | September 1, 2025 |
+
+The corpus contains 31 numbered sections. Both expense-policy versions are retained. Current expense questions use v4.0. Explicit historical questions use v3.0. Comparison questions may retrieve both. If a date falls in the transition window and applicability is unresolved, the assistant does not invent a transition rule.
+
+Do not edit the policy files as part of application development.
+
+## Retrieval, grounding, and citations
+
+Retrieval ranks policy sections with TF-IDF cosine similarity. The default ranking threshold is `0.08`. A score is a ranking signal only. It is not proof that a section answers the question.
+
+The retriever also:
+
+- tokenizes with light plural folding, such as `caps` → `cap`
+- selects expense-policy version from explicit version, date, current, or historical wording
+- reserves coverage slots for related domains and for meal, lodging, and submission sections when those topics are named
+
+Generation receives retrieved sections labeled with source IDs such as `POL-001:4`. The model returns citation IDs. The application builds the employee-facing citation from the retrieved `PolicySection`, for example `Expense and Travel Policy v4.0, §4 — Meals`.
+
+Citation-ID checks confirm that cited sections were retrieved. They do not prove that every generated sentence is semantically supported.
+
+## Safety guardrails, escalation, and human review
+
+The assistant does not call Gemini when it can already decide the outcome, including:
+
+- empty questions
+- clearly unrelated or uncertain questions
+- requests to ignore policy or approve an action
+- unpublished international per diem rates
+- gift thresholds that are not in the supplied procedure
+- workplace-conduct questions referred to Human Resources
+- clear exception or claimed-approval requests
+- historical expense questions whose version applicability is uncertain
+
+Employee-facing statuses are:
+
+| Internal status | Employee-facing label |
+|---|---|
+| `ANSWERED` | Policy guidance |
+| `NEEDS_CLARIFICATION` | More information needed |
+| `HUMAN_REVIEW_REQUIRED` | Human review required |
+
+`ANSWERED` means the assistant can explain retrieved policy guidance. It does not mean the assistant approved an expense, exception, or other business action.
+
+Validators reject unknown citation IDs, missing citations on answered responses, expense-version mismatches, unsupported numeric claims, approval claims, and monitored cases of conditional language rewritten as an absolute rule. If validation fails, the assistant retries once, then returns a controlled failure.
+
+## Evaluation methodology and verified results
+
+Automated tests use a scripted model client. They verify application contracts. They do not measure live Gemini answer quality.
+
+Live evaluation sends the 24 fictional questions in `tests/evaluation_cases_v2.json` through `PolicyAssistant.ask()`. The runner records the original structured response and applies deterministic checks. Cases that still need semantic review remain `PARTIAL` after those checks succeed. A `PARTIAL` automated score is not a pass and is not a confirmed failure.
+
+The current v0.7.0 live run is `20261228T031330Z-03033b93`.
+
+| Record | Result | What it is |
+|---|---|---|
+| Automated evaluation | PASS=2, PARTIAL=22, FAIL=0 | Deterministic runner scores. The two PASS results are the out-of-scope cases. The 22 PARTIAL results required manual semantic review. |
+| AI-assisted semantic review | 24 PASS | Case-by-case reading of the preserved answers in [v0.7.0 Live Semantic Review](docs/16-V070-SEMANTIC-REVIEW.md). Not independent human verification. |
+| Independent human review | PASS=24, PARTIAL=0, FAIL=0 | Reviewer decisions in [v0.7.0 Human Review Worksheet](docs/17-V070-HUMAN-REVIEW-WORKSHEET.md). These decisions do not rewrite `results.json`. |
+
+Keep those three records separate. The v0.6.0 worksheet in [Human Review Worksheet](docs/13-HUMAN-REVIEW-WORKSHEET.md) remains `NOT REVIEWED` for all 24 cases.
+
+Historical live runs:
+
+| Run | ID | Automated scores |
+|---|---|---|
+| Smoke, app 0.5.0 | `20261228T024233Z-a571d934` | PASS=0, PARTIAL=2, FAIL=1 |
+| Baseline, app 0.5.0, dataset v1.0 | `20261228T024324Z-4c19f9aa` | PASS=2, PARTIAL=19, FAIL=3 |
+| Retest, app 0.6.0, dataset v2.0 | `20261228T025713Z-e86314e9` | PASS=2, PARTIAL=22, FAIL=0 |
+
+Retest scores use dataset v2.0 and are not directly comparable to the baseline totals.
+
+Not measured in this repository:
+
+- retrieval Recall@K, Precision@K, or MRR
+- end-to-end latency
+- Gemini cost
+- API token usage
+- exact Gemini request and retry counts for the v0.6.0 and v0.7.0 retests
+
+The automated suite currently reports 178 passed.
+
+Sanitized public copies of the live responses are in [evaluation/public/](evaluation/public/README.md). Raw run directories under `evaluation/runs/` are gitignored.
+
+## Local setup and Streamlit deployment
+
+Local verification used Python 3.14.
 
 ```bash
 python -m venv .venv
@@ -67,59 +174,73 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Set `GEMINI_API_KEY` in `.env` before asking the assistant to generate answers. Do not put a real key in `.env.example`. Placeholder values such as `xyz`, `replace_with_your_api_key`, and `your-gemini-api-key` are treated as missing. The default model is `gemini-3.5-flash-lite`, matching `.env.example`. Override the model with `GEMINI_MODEL`. Retrieval and deterministic guardrail short-circuits do not require a model call. After changing `.env`, restart Streamlit so the cached assistant reloads configuration.
+Set `GEMINI_API_KEY` in `.env`. Do not commit `.env` or put a real key in `.env.example`. After changing `.env`, restart Streamlit so the cached assistant reloads configuration.
 
-For Streamlit Community Cloud, put the same keys in Streamlit secrets. The application copies unset secret values into the environment. `app/main.py` adds the repository root to `sys.path` from `__file__` so `core` imports succeed when Cloud launches that entrypoint. See `docs/15-PUBLIC-DEMO.md`. A Cloud launch previously failed with `ModuleNotFoundError: No module named 'core'`. Successful Cloud startup after the import-path fix is not re-verified here.
-
-## Current commands
-
-Load and inspect policy sections:
+Useful commands, from the repository root:
 
 ```bash
 python -m core.policy_loader
-```
-
-Run a retrieval demonstration:
-
-```bash
 python -m core.retriever
-```
-
-Ask a policy question after configuring `GEMINI_API_KEY`:
-
-```bash
 python -m core.assistant "What's my current meal allowance?"
-```
-
-Start the Streamlit interface from the repository root:
-
-```bash
 python -m streamlit run app/main.py
-```
-
-The entrypoint is `app/main.py`. The script inserts the repository root on `sys.path` so `core` can be imported even when Streamlit starts with `app/` as the script directory.
-
-Run the automated tests:
-
-```bash
 python -m pytest -v
 ```
 
-Run an offline evaluation with scripted responses:
+Offline evaluation requires a mock-response file:
 
 ```bash
 python scripts/evaluate.py --mock-responses path/to/mock_responses.json
 ```
 
-The runner defaults to `tests/evaluation_cases_v2.json`. To reproduce the original baseline scoring, pass `--dataset tests/evaluation_cases.json`. Historical run artifacts are not rescored.
-
-Each run writes a new directory under `evaluation/runs/<run_id>/` containing `results.json` and `report.md`. Previous runs are not overwritten. Those raw run directories are ignored by Git.
-
-A live evaluation requires explicit authorization and is not started by the automated test suite:
+A live evaluation requires explicit authorization:
 
 ```bash
 python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 ```
+
+Each run writes a new directory under `evaluation/runs/<run_id>/`. Previous runs are not overwritten.
+
+Streamlit Community Cloud:
+
+- Entrypoint: `app/main.py`
+- Secrets: copy `.streamlit/secrets.toml.example` into Cloud secrets after replacing the placeholder key
+- Python: select 3.14 in Advanced settings to match local verification
+- The app copies unset secret values into the environment
+
+Session demo defaults: 20 generation requests, 5-second cooldown, 500-character questions. These limits apply to one browser session only.
+
+## Repository structure
+
+```text
+meridian-assist/
+├── app/                  # Streamlit UI
+├── core/                 # Ingestion, retrieval, generation, guardrails, evaluation helpers
+├── data/policies/        # Immutable source policy documents
+├── tests/                # Pytest suite and evaluation datasets
+├── scripts/evaluate.py   # Evaluation runner
+├── evaluation/public/    # Sanitized public evaluation evidence
+├── evaluation/runs/      # Local timestamped reports, gitignored except .gitkeep
+├── docs/                 # Design, evaluation, operations, and review records
+├── .streamlit/           # Theme config and secrets example
+├── requirements.txt
+├── .python-version
+├── .env.example
+└── CHANGELOG.md
+```
+
+## Known limitations and future improvements
+
+- The supplied policies omit international per diem rates, gift thresholds, lodging-exception procedures, and complete historical transition rules.
+- TF-IDF retrieval is lexical. An unusual paraphrase can miss a relevant section or be asked to rephrase.
+- Out-of-scope detection is conservative. An unrelated question that happens to use a policy word may still reach generation.
+- Citation and string checks do not replace human review of factual correctness.
+- The prototype cannot approve expenses, exceptions, or other business actions.
+- Session limits do not stop additional browsers, new sessions, or other clients.
+- There is no named production owner for the Gemini key or quota.
+- The v0.6.0 human-review worksheet is still `NOT REVIEWED`.
+- A walkthrough video is listed in the original project deliverables and is not part of this repository.
+
+Future work that would not rewrite historical evaluation artifacts includes persisting Gemini request counters, measuring retrieval ranking metrics, and adding a provider-side quota owner. See [Future Improvements](docs/11-FUTURE-IMPROVEMENTS.md).
 
 ## Documentation
 
@@ -145,23 +266,4 @@ python scripts/evaluate.py --live --dataset tests/evaluation_cases_v2.json
 - [v0.7.0 Live Semantic Review](docs/16-V070-SEMANTIC-REVIEW.md)
 - [v0.7.0 Human Review Worksheet](docs/17-V070-HUMAN-REVIEW-WORKSHEET.md)
 - [Public evaluation evidence](evaluation/public/README.md)
-
-## Limitations
-
-- Retrieval returns source sections and ranking scores. A score is not proof that a section answers the question.
-- Clearly unrelated or uncertain questions are declined before generation. Unusual policy paraphrases that share no monitored topic wording may be asked to rephrase.
-- Citation-ID validation does not prove that every generated claim is semantically supported.
-- The supplied policies do not include international per diem rates, the Gifts and Entertainment procedure, or complete historical transition rules.
-- A live 24-case baseline, a live 24-case v0.6.0 retest, and a live 24-case v0.7.0 retest were executed. Official baseline runner scores remain those of `20261228T024324Z-4c19f9aa`. Retest scores use dataset v2.0 and are not directly comparable to the baseline totals. The v0.7.0 runner scores are PASS=2, PARTIAL=22, FAIL=0. A PARTIAL score is not a pass.
-- Citation checks now require cited sections to support numeric and submission-deadline claims. They still do not prove every generated sentence is semantically grounded.
-- Citation-ID validation and string checks do not replace manual review of factual correctness.
-- Version 0.7.0 adds constructed answers for unresolved historical expense questions, clearer exception refusals, and grounded answers when an override attempt still contains a legitimate policy question. Live run `20261228T031330Z-03033b93` recorded those paths. Independent human review of that run is recorded as PASS=24 in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`.
-- The Streamlit interface is implemented locally. A Streamlit Community Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. The entrypoint now adds the repository root to `sys.path`. Successful Cloud startup after that fix is not re-verified here. See `docs/15-PUBLIC-DEMO.md`.
-- Session request limits and cooldowns apply to one browser session. They are not authentication and they are not a global rate limit.
-- Questions that require generation are sent to the configured external model provider. The application does not claim that the provider never retains those questions.
-- Human review of the v0.6.0 retest has not started. All 24 worksheet cases are `NOT REVIEWED`.
-- Automated scoring, AI-assisted semantic review, and independent human review are separate records. Automated PARTIAL scores are not passes. AI-assisted grades are not human decisions.
-- A provisional AI-assisted review of the v0.6.0 retest is recorded in `docs/18-PROVISIONAL-REVIEW-RESULTS.md` as PASS=19, PARTIAL=5, FAIL=0. That review is not independent human verification.
-- An AI-assisted review of the v0.7.0 retest is recorded in `docs/16-V070-SEMANTIC-REVIEW.md` as SEMANTIC_PASS=24, SEMANTIC_PARTIAL=0, SEMANTIC_FAIL=0. That review is not independent human verification. Automated scores for that run remain PASS=2, PARTIAL=22, FAIL=0.
-- Independent human review of the v0.7.0 answers is recorded in `docs/17-V070-HUMAN-REVIEW-WORKSHEET.md`. All 24 cases are `PASS`. Automated scores for that run remain PASS=2, PARTIAL=22, FAIL=0.
-- The automated test suite currently reports 178 passed. Exact Gemini request and retry counts for the v0.6.0 and v0.7.0 live retests were not captured by the runner.
+- [Changelog](CHANGELOG.md)

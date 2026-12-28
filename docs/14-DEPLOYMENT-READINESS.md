@@ -3,7 +3,7 @@
 
 **Document ID:** DOC-014  
 **Version:** 0.6.0  
-**Status:** Original audit preserved; later preparation recorded in docs/15-PUBLIC-DEMO.md; Cloud import error observed and import-path fix applied  
+**Status:** Original audit preserved; later preparation recorded in docs/15-PUBLIC-DEMO.md; Streamlit Community Cloud app deployed  
 **Project:** Meridian Assist  
 **Organization:** Meridian Hall Partners
 
@@ -115,4 +115,4 @@ This section records the repository state after later preparation. It does not r
 - Sanitized public copies of the baseline, v0.6.0 retest, and v0.7.0 retest responses are in `evaluation/public/`. Original run directories remain gitignored.
 - Live v0.7.0 run `20261228T031330Z-03033b93` is recorded. Automated scores are PASS=2, PARTIAL=22, FAIL=0. Exact Gemini request counts were not captured.
 - Independent human review of the v0.7.0 worksheet is recorded as PASS=24. The v0.6.0 worksheet remains `NOT REVIEWED`.
-- A later Streamlit Community Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. Streamlit places `app/` on `sys.path`, while `core` lives at the repository root. `app/main.py` now inserts the repository root from `__file__` before importing `core`. Successful Cloud startup after that fix is not re-verified in this audit. There is still no named operational owner for the Gemini key or quota.
+- A later Streamlit Community Cloud launch of `app/main.py` failed with `ModuleNotFoundError: No module named 'core'`. Streamlit places `app/` on `sys.path`, while `core` lives at the repository root. `app/main.py` now inserts the repository root from `__file__` before importing `core`. The demonstration is now deployed at the URL recorded in `README.md`. There is still no named operational owner for the Gemini key or quota.
